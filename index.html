@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divya Koppikar —Exploration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a curious builder's notebook — warm, precise, quietly technical; editorial, never salesy.
+   IDEA: a research notebook crossed with a technical journal: grid paper, pinned diagrams, margin notes, field labels.
+   PICTURE: a hand-traced path Questions → Research → Systems → Prototypes → Decisions; each project gets its own working instrument.
+   COLOUR and TYPE: greyscale text and UI (style.md); Geist for everything, Geist Mono for small labels. Colour comes only from images.
+   LAYOUT: asymmetric 12-col grid, full-bleed bands that change composition per section; detail views on #hash routes. */
+:root{color-scheme:light;
+--bg:#ffffff;--bg-2:#f5f5f4;--paper:#f5f5f4;--card:#ffffff;--ink:#0a0a0a;--ink-2:#3f3f3f;--mute:#737373;--line:#e5e5e5;--line-2:#d4d4d4;
+--acc:#0a0a0a;--acc2:#0a0a0a;--onacc:#fff;--moss:#525252;--mossbg:#262626;
+--grid:rgba(10,10,10,.05);
+--sans:"Geist",system-ui,-apple-system,"Segoe UI",sans-serif;--serif:var(--sans);--mono:"Geist Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(48px,9vw,128px);letter-spacing:-.01em}
+h2{font-size:clamp(36px,5.4vw,72px)}
+h3{font-size:clamp(26px,2.6vw,36px)}
+p{margin:0 0 1em;max-width:66ch}
+em{font-style:italic}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.meta{font:500 12.5px/1.5 var(--mono);color:var(--mute);letter-spacing:.01em}
+.lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;color:var(--ink)}
+.mute{color:var(--mute)}
+.rule{border-top:1px solid var(--ink)}
+
+.fig{position:relative;min-height:300px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(24px,4vw);max-width:none}
+.brand{text-decoration:none;margin-right:auto;display:flex;align-items:center}
+.brand b{font:500 16px/1 var(--sans);letter-spacing:-.01em}
+.links{display:flex;gap:2px;align-items:center}
+.links a{text-decoration:none;font:400 15px var(--sans);padding:10px 12px;color:var(--ink-2);transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a.on{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.links a.cv{margin-left:12px;background:var(--ink);color:#fff;border-radius:999px;height:40px;display:inline-flex;align-items:center;padding:0 18px;font-weight:500;text-decoration:none}
+.links a.cv:hover{opacity:.85}
+.burger{display:none;background:none;border:1px solid var(--line-2);border-radius:999px;min-height:40px;padding:0 16px;font:500 14px var(--sans)}
+@media(max-width:900px){.burger{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;background:#fff;padding:8px max(24px,4vw) 24px;border-bottom:1px solid var(--line)}
+.links.open{display:flex}.links a{font:500 28px var(--sans);letter-spacing:-.03em;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}.links a.cv{margin:16px 0 0;justify-content:center;height:52px;font-size:17px;letter-spacing:0;border:0}}
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:6px;font:500 11.5px/1 var(--mono);padding:6px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--ink)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-existing{color:var(--moss);border-color:currentColor}
+.s-progress{color:light-dark(#8a6a12,#e0c26a);border-color:currentColor}
+.s-proposed{color:var(--acc);border-color:currentColor}
+.s-exploration{color:var(--ink);border-style:dashed}
+.s-exploration::before{background:none;border:1.5px solid currentColor}
+.s-placeholder{color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 4px,var(--paper) 4px 8px)}
+.s-placeholder::before{background:none;border:1.5px dotted currentColor}
+.ph{border:1px dashed var(--mute);border-radius:6px;padding:14px;color:var(--mute);font:500 13px/1.5 var(--mono);background:repeating-linear-gradient(135deg,transparent 0 10px,var(--grid) 10px 20px)}
+
+
+
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-pressed=true],.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(40px,6vw,80px);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.hero h1 em{color:var(--moss)}
+
+.hero .lines{font:500 13px/1.8 var(--mono);color:var(--mute);margin:20px 0 28px}
+
+
+
+.path{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:0 1px 0 var(--line),12px 14px 0 -2px var(--paper);padding:18px;position:relative}
+
+.path svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pin{position:absolute;transform:translate(-50%,-50%);background:var(--card);border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font:400 clamp(17px,2vw,24px)/1 var(--serif);min-height:40px;white-space:nowrap;transition:background .25s,color .25s,transform .25s}
+.pin small{font:500 10.5px var(--mono);color:var(--mute);margin-right:6px}
+.pin.on{background:var(--ink);color:var(--bg);transform:translate(-50%,-50%) scale(1.06)}.pin.on small{color:var(--acc)}
+.path .cap{border-top:1px dashed var(--line);margin-top:12px;padding-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;min-height:112px}
+.path .cap b{font:400 22px/1.15 var(--serif);display:block;margin-bottom:6px}
+.path .cap p{font-size:14.5px;margin:0;color:var(--mute)}
+.path .note{position:absolute;top:-12px;right:16px;background:var(--acc);color:var(--onacc);font:500 11px var(--mono);padding:4px 8px;border-radius:2px;transform:rotate(2deg)}
+@media(max-width:820px){.path .cap{grid-template-columns:1fr}}
+/* work intro */
+
+.rel{position:relative;aspect-ratio:1/0.82;max-width:460px;justify-self:end;width:100%}
+.rel svg{position:absolute;inset:0;width:100%;height:100%}
+.rel .n{position:absolute;transform:translate(-50%,-50%);width:clamp(86px,11vw,112px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--ink);background:var(--bg);font:400 clamp(18px,2vw,22px)/1 var(--serif);transition:background .2s,color .2s}
+.rel .n.on{background:var(--moss);color:var(--bg);border-color:var(--moss)}
+
+
+@media(max-width:820px){.rel{justify-self:stretch;max-width:none}}
+/* projects */
+
+
+
+
+
+
+
+
+
+
+
+.go{display:inline-flex;align-items:center;gap:10px;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px;min-height:32px}
+
+
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:500 12px var(--mono)}
+.chain span{border:1px solid var(--line);padding:6px 9px;border-radius:3px;background:var(--bg)}
+.chain span.hl{border-color:var(--moss);color:var(--moss)}
+.chain b{color:var(--mute);font-weight:400}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* growth */
+.growth{--acc:#f0a3ae;background:var(--mossbg);color:#ede8dc}
+.growth .mute,.growth .meta{color:#b7c3b9}
+.growth h2 em{color:#ffb08f}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.growth .chip{color:#ede8dc;border-color:#5a7a6a}
+.growth .chip.s-placeholder{background:repeating-linear-gradient(135deg,transparent 0 4px,rgba(255,255,255,.06) 4px 8px)}
+
+
+
+.art{border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:10px}
+
+.art h4{font:400 clamp(22px,2vw,28px)/1.1 var(--serif);margin:0;color:var(--mute)}
+.art.big{grid-column:span 3;grid-row:span 2}.art.big h4{font-size:clamp(28px,3vw,42px)}
+.art.sm{grid-column:span 3}
+.art dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0;font:500 12px var(--mono);color:var(--mute)}.art dd{margin:0}
+
+
+
+@media(max-width:820px){.art.big,.art.sm{grid-column:auto;grid-row:auto}}
+/* writing */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* explorations */
+
+.x{grid-column:span 4;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.x:hover{transform:rotate(-.4deg) translateY(-3px);box-shadow:6px 8px 0 var(--paper)}
+.x.w{grid-column:span 8}
+
+
+
+.x h4{font:400 26px/1.05 var(--serif);margin:0}
+.x p{font-size:14.5px;margin:0;color:var(--mute)}
+.x .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.x.hide{display:none}
+@media(max-width:900px){.x,.x.w{grid-column:span 6}}
+@media(max-width:600px){.x,.x.w{grid-column:span 12}}
+/* about */
+
+
+.facts{border-top:1px solid var(--ink)}
+.facts div{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.facts dt{font:500 12px var(--mono);color:var(--mute);padding-top:3px}
+.facts dd{margin:0}
+.approach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:48px;border-top:1px solid var(--ink)}
+.approach div{padding:20px 20px 24px 0;border-bottom:1px solid var(--line)}
+.approach b{font:400 30px/1 var(--serif);display:block;margin-bottom:8px;font-weight:400}
+.approach span{font-size:14.5px;color:var(--mute)}
+@media(max-width:820px){.approach{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.approach{grid-template-columns:1fr}}
+/* contact */
+.contact{--acc:light-dark(#e08a95,#7b1e2e);background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(48px,9vw,128px)}
+.contact h2 em{color:var(--acc)}
+.contact .mute{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+
+
+
+
+
+
+
+
+footer{padding:24px max(5vw,16px);font:500 12px var(--mono);color:var(--mute);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;border-top:1px solid var(--line)}
+.totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font-size:20px;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s;z-index:60}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+/* detail views */
+#detail{min-height:80vh}
+
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font:500 13px var(--mono);color:var(--mute)}
+.back:hover{color:var(--ink)}
+
+.dgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.dgrid{grid-template-columns:1fr!important}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+
+
+
+
+.items{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.items li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panel{background:var(--card);border:1px solid var(--line);padding:16px;position:relative}
+.panel .meta{display:block;margin-bottom:10px}
+.panel .tag{position:absolute;top:-10px;left:12px;background:var(--bg);padding:0 6px;font:500 11px var(--mono);color:var(--mute)}
+.statusgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.statusgrid button{aspect-ratio:1;border:1px solid var(--line);border-radius:3px;background:var(--bg);font:500 10.5px var(--mono);padding:0;position:relative}
+.statusgrid button::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%}
+.sg-ok::after{background:var(--moss)}.sg-weak::after{background:light-dark(#b8901a,#e0c26a)}.sg-cal::after{background:var(--acc)}.sg-miss{background:repeating-linear-gradient(135deg,transparent 0 4px,var(--paper) 4px 8px)!important}.sg-miss::after{border:1.5px solid var(--mute)}
+.statusgrid button.sel{outline:2px solid var(--ink)}
+.eco{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;margin:24px 0;border:1px solid var(--line)}
+.eco button{background:var(--card);border:0;border-right:1px solid var(--line);padding:16px 10px;min-height:96px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;transition:background .2s,color .2s}
+.eco button:last-child{border:0}
+.eco button small{font:500 10.5px var(--mono);color:var(--mute)}
+.eco button span{font:400 clamp(16px,1.6vw,21px)/1.05 var(--serif)}
+.eco button.on{background:var(--ink);color:var(--bg)}.eco button.on small{color:var(--acc)}
+@media(max-width:820px){.eco{grid-template-columns:repeat(4,minmax(0,1fr))}.eco button:nth-child(4){border-right:0}.eco button:nth-child(-n+4){border-bottom:1px solid var(--line)}.statusgrid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.viewer{--acc:#e08a95;background:#0d0f0e;color:#e9e3d6;border:1px solid #262b28;display:grid;grid-template-columns:minmax(0,1fr) 260px}
+.viewer .stagec{position:relative;aspect-ratio:16/10;border-right:1px solid #262b28}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%}
+.viewer .ctrl{padding:16px;display:grid;gap:16px;align-content:start;font-size:14px}
+.viewer .ctrl label{font:500 11.5px var(--mono);color:#9b978d;display:block;margin-bottom:6px}
+.viewer .tab{border-color:#3a403c;color:#e9e3d6}.viewer .tab[aria-pressed=true]{background:#e9e3d6;color:#0d0f0e}
+.viewer input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.cbar{height:10px;background:linear-gradient(90deg,#0e1110,#1f3a33,#6f8f7f,#e9dfc6,#d66070)}
+.cbl{display:flex;justify-content:space-between;font:500 11px var(--mono);color:#9b978d;margin-top:4px}
+.tog{display:flex;align-items:center;gap:8px;min-height:36px}
+.tog input{width:18px;height:18px;accent-color:var(--acc)}
+@media(max-width:820px){.viewer{grid-template-columns:1fr}.viewer .stagec{border-right:0;border-bottom:1px solid #262b28}}
+
+
+
+
+.tree{list-style:none;margin:0;padding:0;font-size:15px}
+.tree ul{list-style:none;padding-left:18px;margin:0;border-left:1px dashed var(--line)}
+.tree button{background:none;border:0;padding:6px 8px;min-height:36px;text-align:left;border-radius:3px}
+.tree button:hover{background:var(--paper)}.tree button.on{background:var(--ink);color:var(--bg)}
+.matrix{display:grid;grid-template-columns:28px repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr)) 28px;gap:3px;aspect-ratio:1.25/1}
+.matrix .c{border-radius:2px;position:relative;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px}
+.matrix .ax{font:500 10.5px var(--mono);color:var(--mute);display:grid;place-items:center}
+.matrix .dot{width:26px;height:26px;border-radius:50%;border:2px solid var(--bg);background:var(--ink);color:var(--bg);font:500 10px var(--mono);padding:0}
+.matrix .dot.on{background:var(--acc);color:var(--onacc);transform:scale(1.2)}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scen .panel h4{font:400 24px var(--serif);margin:0 0 12px}
+.lvl{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px;align-items:center;font-size:13.5px;margin-bottom:8px}
+.lvl .bar{height:8px;background:var(--paper);border-radius:4px;overflow:hidden}.lvl .bar i{display:block;height:100%;background:var(--moss);border-radius:4px}
+@media(max-width:820px){.scen{grid-template-columns:1fr}}
+
+
+
+
+
+
+.sm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sm .cell{border:1px solid var(--line);padding:8px;background:var(--bg)}
+.sm .cell .fig{min-height:70px}
+.sm .cell header{display:flex;justify-content:space-between;font:500 11px var(--mono);color:var(--mute)}
+.rawtbl{width:100%;border-collapse:collapse;font:500 12.5px var(--mono)}
+.rawtbl td,.rawtbl th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:right;white-space:nowrap}.rawtbl th{color:var(--mute);font-weight:500}.rawtbl td:first-child,.rawtbl th:first-child{text-align:left}
+.evtbl{width:100%;border-collapse:collapse;font-size:14px}.evtbl th,.evtbl td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left}.evtbl th{font:500 12px var(--mono);color:var(--mute);font-weight:500}
+@media(max-width:600px){.sm{grid-template-columns:1fr 1fr}}
+.essay{max-width:760px;margin:0 auto;padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.essay h1{font-size:clamp(40px,6vw,76px);margin:16px 0}
+.essay h2{font-size:28px;margin:32px 0 12px}
+.essay ul{padding-left:20px}
+.cv-sec{border-top:1px solid var(--ink);padding:18px 0;display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr);gap:20px}
+.cv-sec h3{font-size:24px}
+.cv-job{margin-bottom:16px}.cv-job header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.cv-job ul{margin:6px 0 0;padding-left:18px;font-size:15px}
+@media(max-width:700px){.cv-sec{grid-template-columns:1fr}}
+/* ---- case-study template ---- */
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;font:500 12.5px var(--mono);color:var(--mute);align-items:center}
+.crumbs a{text-decoration:none;min-height:36px;display:inline-flex;align-items:center}.crumbs a:hover{color:var(--ink)}
+.crumbs [aria-current]{color:var(--ink)}
+.cs-hero{padding:clamp(16px,2.4vw,32px) max(5vw,16px) clamp(40px,5vw,64px);border-bottom:1px solid var(--ink);background:var(--bg);color:var(--ink)}
+.cs-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:end;margin:20px 0 36px}
+.cs-top h1{font-size:clamp(44px,7vw,100px);margin:12px 0 14px}
+.cs-top .sub{font:400 italic clamp(20px,2vw,26px)/1.3 var(--serif);color:var(--mute);margin:0}
+.hero-vis{margin-bottom:36px}
+.mrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0;border-top:1px solid var(--ink)}
+.mrow div{padding:12px 14px 4px 0;border-right:1px solid var(--line);margin-right:14px}.mrow div:last-child{border:0}
+.mrow dt{font:500 11.5px var(--mono);color:var(--mute);margin-bottom:4px}.mrow dd{margin:0;font-size:14.5px}
+@media(max-width:900px){.cs-top{grid-template-columns:1fr}.mrow{grid-template-columns:repeat(2,minmax(0,1fr))}.mrow div{border-right:0;border-bottom:1px solid var(--line)}}
+.th-shm .cs-hero{background:linear-gradient(color-mix(in srgb,var(--moss) 9%,transparent) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,color-mix(in srgb,var(--moss) 9%,transparent) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+.th-tomo .cs-hero{--bg:#0d0f0e;--ink:#e9e3d6;--mute:#9b978d;--line:#2a2f2c;--card:#141816;--paper:#1a1f1c;--acc:#e08a95;--onacc:#1c1b19;--grid:rgba(233,227,214,.05)}
+.th-roi .cs-hero{--bg:light-dark(#efe5d4,#1f1b15);--card:light-dark(#f8f1e4,#26211a)}
+.th-syn .cs-hero{background:radial-gradient(var(--line) 1.2px,transparent 1.4px) 0 0/18px 18px,var(--bg)}
+.csnav{position:sticky;top:var(--navh,64px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+.csnav .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.csnav .tab{flex:none;font-size:13px;min-height:38px}
+.cs{padding:clamp(56px,8vw,112px) max(5vw,16px);border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--navh,64px) - 8px)}
+.cs-hero{scroll-margin-top:calc(var(--navh,64px) + 56px)}
+.cs:nth-of-type(even){background:color-mix(in srgb,var(--paper) 45%,var(--bg))}
+.cs-h{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,10fr);gap:clamp(16px,3vw,40px);margin-bottom:clamp(28px,4vw,48px);align-items:baseline}
+.cs-n{font:500 13px var(--mono);color:var(--acc)}
+@media(max-width:700px){.cs-h{grid-template-columns:1fr;gap:4px}}
+.bigq{font:400 italic clamp(34px,5.2vw,72px)/1.06 var(--serif);max-width:24ch;margin:0 0 48px;text-wrap:balance}
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.qgrid div{border-top:1px solid var(--ink);padding:14px 0 10px}.qgrid p{margin:6px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.qgrid,.two{grid-template-columns:1fr}}
+.fg{margin:0}.fg.wide{margin-top:48px}
+.fg figcaption{font-size:14.5px;color:var(--mute);margin-top:12px;max-width:76ch}
+.fg figcaption b{font:500 12px var(--mono);color:var(--acc);margin-right:6px}.fg figcaption span{color:var(--ink)}
+.shotwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
+.frame{position:relative;display:block;width:100%;aspect-ratio:16/9.5;border:1px solid var(--ink);background:var(--card);padding:0;text-align:left;cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.frame:hover{transform:translateY(-3px);box-shadow:10px 12px 0 -2px var(--paper)}
+.fbar{display:flex;gap:6px;align-items:center;height:30px;padding:0 12px;border-bottom:1px solid var(--line)}
+.fbar i{width:9px;height:9px;border-radius:50%;border:1px solid var(--mute)}.fbar em{font:500 11.5px var(--mono);color:var(--mute);margin-left:10px;font-style:normal}
+.fin{position:absolute;inset:30px 0 0;display:grid;place-items:center;font:500 13px var(--mono);color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--grid) 12px 24px);padding:16px;text-align:center}
+.pinn{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onacc);font:500 12px var(--mono);display:grid;place-items:center;transform:translate(-50%,-50%)}
+.anno{margin:0;padding:0;list-style:none;counter-reset:a;font-size:15px}
+.anno li{counter-increment:a;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.anno li::before{content:counter(a);flex:none;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--onacc);font:500 11px var(--mono);display:grid;place-items:center}
+@media(max-width:820px){.shotwrap{grid-template-columns:1fr}}
+.seq{display:grid;gap:clamp(32px,5vw,64px)}
+.seq-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,48px);align-items:center}
+.seq-row:nth-child(even) .sk{order:2}
+.sk{aspect-ratio:4/2.5;border:1px dashed var(--mute);display:grid;place-items:center;padding:16px;text-align:center;font:500 13px var(--mono);color:var(--mute);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--card);transform:rotate(-.6deg);transition:transform .3s}
+.seq-row:nth-child(even) .sk{transform:rotate(.6deg)}.seq-row .sk:hover{transform:none}
+@media(max-width:820px){.seq-row{grid-template-columns:1fr}.seq-row:nth-child(even) .sk{order:0}}
+.tens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.tens div{border-top:1px solid var(--line);padding:14px 0}.tens p{margin:0}
+.tv{font:400 clamp(22px,2.2vw,28px)/1.1 var(--serif);margin:0 0 6px!important;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.tv i{font:500 11px var(--mono);color:var(--acc);font-style:normal}
+@media(max-width:700px){.tens{grid-template-columns:1fr}}
+.flow{display:flex;align-items:stretch}
+.fn{flex:1 1 0;border:1px solid var(--ink);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:4px;min-height:96px;transition:background .2s}
+.fn:hover{background:var(--paper)}
+.fn small{font:500 10.5px var(--mono);color:var(--acc)}.fn b{font:400 clamp(17px,1.6vw,22px)/1.1 var(--serif);font-weight:400}.fn span{font-size:13px;color:var(--mute)}
+.fa{flex:none;align-self:center;padding:0 6px;color:var(--acc);font-size:18px}
+.loopnote{font:500 13px var(--mono);color:var(--mute);margin-top:12px}
+@media(max-width:820px){.flow{flex-direction:column}.fa{transform:rotate(90deg);align-self:flex-start;margin-left:18px;padding:2px 6px}.fn{min-height:0}}
+.role{border-top:1px solid var(--line);padding:12px 0}.role p{font:400 italic 24px/1.2 var(--serif);margin:4px 0 0}
+.ng{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:center;background:var(--card);border:1px solid var(--line);padding:clamp(16px,3vw,32px)}
+.ng-g{border:2px solid var(--ink);padding:16px;display:grid;gap:4px;background:var(--bg)}
+.ng-g small{font:500 11px var(--mono);color:var(--mute)}
+.ng-g b{font:400 40px/1 var(--serif);font-weight:400}.ng-g span{font-size:13px;color:var(--mute)}
+.ng-nodes{display:grid;gap:12px;padding-left:40px;position:relative}
+.ng-nodes::before{content:"";position:absolute;left:0;top:22px;bottom:22px;border-left:1.5px solid var(--moss)}
+.ng-n{position:relative;border:1px solid var(--ink);padding:10px 12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--bg)}
+.ng-n::before{content:"";position:absolute;left:-40px;top:50%;width:40px;border-top:1.5px solid var(--moss)}
+.ng-n b{font:400 20px var(--serif);font-weight:400;min-width:7.5em}
+.ng-n div{display:flex;gap:6px;flex-wrap:wrap}.ng-n div span{font:500 11.5px var(--mono);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+.ng-n.tp{border-style:dashed;border-color:var(--acc)}.ng-n.tp::before{border-top-style:dashed;border-color:var(--acc)}
+@media(max-width:700px){.ng{grid-template-columns:1fr;gap:16px}.ng-nodes{padding-left:24px}.ng-n::before{left:-24px;width:24px}}
+.bp{aspect-ratio:2/1;background:var(--card);border:1px solid var(--line)}.bp svg{width:100%;height:100%;display:block}
+.bpc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.iatree{list-style:none;margin:0;padding:0;font:400 22px/1 var(--serif)}
+.iatree li{padding:8px 0}
+.iatree li+li::before{content:"↳ ";font:13px var(--mono);color:var(--acc)}
+.outc{border-bottom:1px solid var(--line)}
+.orow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:24px;border-top:1px solid var(--line);padding:18px 0}
+.orow>div{max-width:72ch}
+@media(max-width:700px){.orow{grid-template-columns:1fr;gap:6px}}
+.phx{font:500 .84em var(--mono);color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);padding:1px 5px;border-radius:3px}
+.pn{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.pn a{padding:clamp(28px,4vw,56px) max(5vw,16px);text-decoration:none;display:grid;gap:8px;align-content:start;transition:background .2s}
+.pn a:hover{background:var(--paper)}.pn a.nx{text-align:right;border-left:1px solid var(--line)}
+.pn b{font:400 clamp(26px,3.4vw,46px)/1.05 var(--serif);font-weight:400}
+@media(max-width:700px){.pn{grid-template-columns:1fr}.pn a.nx{border-left:0;border-top:1px solid var(--line);text-align:left}}
+.conv{display:grid;grid-template-columns:minmax(0,4fr) auto minmax(0,4fr) auto minmax(0,3fr);gap:12px;align-items:center}
+.conv .col{display:grid;gap:8px}.conv .col div{border:1px solid var(--ink);padding:10px 12px;background:var(--card);font-size:14.5px}
+.conv .col.mid div{font:400 22px var(--serif);border-color:var(--moss)}
+.conv .col.end div{background:var(--ink);color:var(--bg);font:400 26px/1.1 var(--serif);padding:20px}
+.conv .ar2{color:var(--acc);font-size:22px}
+@media(max-width:820px){.conv{grid-template-columns:1fr}.conv .ar2{transform:rotate(90deg);justify-self:start;margin-left:20px}}
+.amap{position:relative;aspect-ratio:2.4/1;background:var(--card);border:1px solid var(--line)}
+.amap svg{position:absolute;inset:0;width:100%;height:100%}
+.amk{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:2px solid var(--card);color:#fff;font:500 11.5px var(--mono);padding:0;box-shadow:0 0 0 1px var(--ink);transition:transform .2s}
+.amk:hover,.amk.on{transform:translate(-50%,-50%) scale(1.18)}
+.amk.on{box-shadow:0 0 0 3px var(--ink)}
+@media(max-width:600px){.amap{aspect-ratio:1.5/1}.amk{width:32px;height:32px;font-size:10.5px}}
+.rank{list-style:none;margin:0;padding:0}.rank li{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.rank b{font:400 26px var(--serif);font-weight:400}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.trio div{position:relative;aspect-ratio:16/10;background:#0d0f0e;border:1px solid #262b28}.trio canvas{position:absolute;inset:0;width:100%;height:100%}
+.trio span{position:absolute;left:8px;bottom:6px;font:500 11px var(--mono);color:#e9e3d6;background:rgba(13,15,14,.85);padding:2px 6px}
+@media(max-width:700px){.trio{grid-template-columns:1fr}}
+.stack3{position:relative;height:clamp(320px,38vw,480px);background:#0d0f0e;overflow:hidden;border:1px solid #262b28}
+.stack3 canvas{position:absolute;left:24%;width:52%;aspect-ratio:16/10;transform:skewX(-34deg) scaleY(.48);border:1px solid #3a403c;opacity:.5;transition:opacity .25s}
+.stack3 canvas.on{opacity:1;outline:2px solid #e08a95}
+.stack3 .lbl{position:absolute;right:12px;top:10px;font:500 11px var(--mono);color:#9b978d;text-align:right}
+.stkc{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}.stkc input{flex:1 1 200px;accent-color:var(--acc);height:28px}
+.dist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.dist>div{border:1px solid var(--line);background:var(--card);padding:12px}
+.dist .fig{min-height:96px}.dist b{font:400 22px var(--serif);font-weight:400;display:block}.dist p{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+@media(max-width:820px){.dist{grid-template-columns:1fr 1fr}}@media(max-width:480px){.dist{grid-template-columns:1fr}}
+.simtag{position:absolute;left:12px;top:10px;font:500 11.5px var(--mono);background:var(--acc);color:var(--onacc);padding:4px 8px;z-index:2}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(12,12,11,.88);display:grid;place-items:center;padding:clamp(12px,4vw,48px)}
+#lb[hidden]{display:none}
+#lb .in{width:min(1240px,100%);max-height:100%;overflow:auto;background:var(--bg);padding:16px;display:grid;gap:12px}
+#lb .x{justify-self:end;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:none}
+#lb .frame{cursor:default}
+footer nav{display:flex;flex-wrap:wrap;gap:4px 16px}footer nav a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}footer nav a:hover{color:var(--ink)}
+.mrow{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.dq{border-top:3px double var(--ink);margin-top:56px;padding-top:16px;max-width:900px}
+.dq p{font:400 italic clamp(26px,3.2vw,42px)/1.15 var(--serif);margin:8px 0 0;max-width:30ch;text-wrap:balance}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px}
+.tri div{border-top:1px solid var(--ink);padding-top:12px}.tri b{font:400 24px var(--serif);font-weight:400}.tri p{color:var(--mute);margin-top:6px}
+.learn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.learn div{border-top:1px solid var(--line);padding:16px 0}.learn .lh{font:400 clamp(22px,2.2vw,28px)/1.15 var(--serif);margin:0 0 6px}.learn p{margin:0}
+.nextl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--ink)}
+.nextl li{padding:14px 16px 14px 0;display:grid;gap:6px;align-content:start;border-right:1px solid var(--line);margin-right:16px}.nextl li:last-child{border:0}
+.nextl small{font:500 11px var(--mono);color:var(--acc)}.nextl b{font:400 22px/1.1 var(--serif);font-weight:400}.nextl span{font-size:14px;color:var(--mute)}
+.xrow{align-items:start}.xrow .fg figcaption{font-size:13.5px}
+.core li{align-items:flex-start}
+.arch{display:grid;grid-template-columns:minmax(0,2fr) auto minmax(0,2fr) auto minmax(0,5fr);gap:12px;align-items:center}
+.ab{border:1px solid var(--ink);background:var(--card);padding:12px 14px;font:400 21px/1.15 var(--serif);display:grid;gap:4px}
+.ab small{font:500 12px/1.4 var(--sans);color:var(--mute)}
+.ab.q{border-style:dashed}.ab.dk2{background:#0d0f0e;color:#e9e3d6;border-color:#0d0f0e}
+.tg{border:1.5px dashed var(--acc);padding:28px 14px 14px;position:relative;display:grid;gap:10px}
+.tgl{position:absolute;top:-11px;left:12px;background:var(--bg);padding:0 6px;font:500 12px var(--mono);color:var(--acc)}
+.cs:nth-of-type(even) .tgl{background:color-mix(in srgb,var(--paper) 45%,var(--bg))}
+.tgr{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+@media(max-width:900px){.nextl{grid-template-columns:1fr}.nextl li{border-right:0;border-bottom:1px solid var(--line);margin:0}.arch{grid-template-columns:1fr}.arch>.ar2{transform:rotate(90deg);justify-self:start;margin-left:20px}}
+@media(max-width:700px){.tri,.learn{grid-template-columns:1fr}.tri div{margin-bottom:16px}}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+/* ===== HOMEPAGE v5 · built to portfolio/style.md =====
+   VOICE: short claims, plain proof. IDEA: an image-led portfolio; photographs carry the colour, type stays out of the way.
+   PICTURE: one dominant image per section (full-bleed hero, four project compositions, image grid). Every image is labelled for what it is.
+   COLOUR and TYPE: black, white, greys only in text and UI; Geist for everything, Geist Mono only for tiny file labels.
+   LAYOUT: 12 columns, max 1440px, big image blocks, hairlines instead of boxes, no consecutive sections with the same layout. */
+.home{--pad:max(24px,4vw)}
+.home .wrap{max-width:1440px;margin:0 auto}
+.home h1,.home h2,.home h3,.home h4{font-family:var(--sans);font-weight:500;margin:0;text-wrap:balance}
+.home p{max-width:60ch}
+.lbl{font:500 12px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.cap{font:400 12px/1.4 var(--sans);color:var(--mute);margin-top:10px}
+.cap b{font-weight:500;color:var(--ink-2)}
+.tl{color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:var(--line-2);transition:text-decoration-color .2s}
+.tl:hover{text-decoration-color:var(--ink)}
+.hbtn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font:500 15px var(--sans);border:0;transition:opacity .2s}
+.hbtn:hover{opacity:.85}
+.hbtn.w{background:#fff;color:var(--ink)}
+.img{position:relative;overflow:hidden;background:var(--bg-2);border-radius:4px}
+.img img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+a:hover .img img{transform:scale(1.03)}
+.phimg{display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);font:400 13px/1.5 var(--sans);background:repeating-linear-gradient(135deg,var(--bg-2) 0 12px,#efefee 12px 24px)}
+/* hero */
+.hx5{position:relative;height:clamp(560px,88svh,960px);color:#fff;overflow:hidden;background:#2b2f27}
+.hx5>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx5::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.08) 55%,rgba(0,0,0,.62) 100%)}
+.hx5 .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 var(--pad) clamp(32px,6vh,64px)}
+.hx5 h1{font:500 clamp(44px,6.6vw,96px)/.95 var(--sans);letter-spacing:-.045em;max-width:12ch}
+.hx5 .row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px;margin-top:28px}
+.hx5 p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;letter-spacing:-.01em;max-width:44ch;margin:0;color:rgba(255,255,255,.9)}
+.hx5 .acts{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.hx5 .acts .tl{color:#fff;text-decoration-color:rgba(255,255,255,.5)}
+.hx5 .hc{position:absolute;right:var(--pad);top:20px;z-index:2;font:400 12px var(--sans);color:rgba(255,255,255,.8)}
+/* sections */
+.sec{padding:clamp(72px,10vw,150px) var(--pad) 0}
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:end;margin-bottom:clamp(32px,4vw,56px);padding-top:14px;border-top:1px solid var(--line)}
+.head h2{font-size:clamp(32px,3.6vw,52px);line-height:1;letter-spacing:-.035em}
+.head p{font-size:clamp(17px,1.3vw,19px);line-height:1.45;color:var(--ink-2);margin:0}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+/* projects */
+.works{display:grid;gap:clamp(72px,9vw,140px)}
+.pj{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;text-decoration:none;color:var(--ink)}
+.pj h3{font-size:clamp(26px,2.4vw,36px);line-height:1.05;letter-spacing:-.03em;margin:10px 0 12px}
+.pj .d{font-size:17px;line-height:1.5;color:var(--ink-2);margin:0 0 18px}
+.pj dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0 0 20px;font-size:14px;color:var(--ink-2)}
+.pj dt{color:var(--mute)}.pj dd{margin:0}
+.pj .more{font:500 15px var(--sans);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line-2)}
+.pj:hover .more{text-decoration-color:var(--ink)}
+.p1 .img{grid-column:1/-1;aspect-ratio:16/7}
+.p1 .t1{grid-column:1/6}.p1 .t2{grid-column:7/13;padding-top:10px}
+.p2 .img{aspect-ratio:2/1;background:#0d1110}
+.p2 .tx{grid-column:9/13;align-self:end}
+.p3 .tx{grid-column:1/5;align-self:start;position:sticky;top:calc(var(--navh,64px) + 24px)}
+.p3 .img{grid-column:5/13;aspect-ratio:4/5;max-height:860px}
+.p4 .tx{grid-column:1/7}
+.p4 .strip{grid-column:1/-1;display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.p4 .strip .img{aspect-ratio:auto;height:clamp(240px,28vw,420px)}
+@media(max-width:900px){.pj>*,.p1 .t1,.p1 .t2{grid-column:1/-1!important}.p3 .tx{position:static}.p3 .img{aspect-ratio:4/3}.p4 .strip{grid-template-columns:1fr 1fr}.p4 .strip .img:first-child{grid-column:1/-1}}
+/* growth */
+.gw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:start}
+.gw .img{aspect-ratio:1;position:sticky;top:calc(var(--navh,64px) + 24px)}
+.yrs{list-style:none;margin:0;padding:0}
+.yrs>li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line)}
+.yrs .y{font:500 28px/1 var(--sans);letter-spacing:-.03em}
+.yrs ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.yrs ul li{display:grid;grid-template-columns:130px 1fr;gap:12px;font-size:15px;line-height:1.45}
+.yrs ul li>span{color:var(--mute)}
+@media(max-width:900px){.gw{grid-template-columns:1fr}.gw .img{position:relative;top:auto;aspect-ratio:16/9}.yrs>li{grid-template-columns:1fr}.yrs ul li{grid-template-columns:1fr;gap:0}}
+.gtm{margin-top:8px;border-top:1px solid var(--line);padding-top:14px}
+.gtm summary{cursor:pointer;font:500 16px var(--sans);min-height:44px;display:flex;align-items:center}
+.gtm .in{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 24px}
+.gtm .in div{padding:12px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.gtm .in b{display:block;font-weight:500;color:var(--ink)}
+/* writing */
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:-16px 0 20px}
+.flt button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:none;font:500 14px var(--sans);color:var(--ink-2)}
+.flt button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.notes{list-style:none;margin:0;padding:0}
+.notes a{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr) minmax(0,2fr);gap:24px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);transition:padding .3s}
+.notes a:hover{padding-left:10px}
+.notes b{font:500 clamp(19px,1.6vw,24px)/1.2 var(--sans);letter-spacing:-.02em}
+.notes span{font-size:14px;color:var(--mute)}
+.notes span:last-child{text-align:right}
+@media(max-width:700px){.notes a{grid-template-columns:1fr auto}.notes span.th{display:none}}
+/* explorations */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.ex .img{aspect-ratio:4/3}
+.ex h4{font-size:18px;letter-spacing:-.02em;margin:14px 0 4px}
+.ex p{font-size:14.5px;color:var(--ink-2);margin:0}
+.ex .m{display:flex;justify-content:space-between;gap:10px;margin-top:8px;font-size:13px;color:var(--mute)}
+.ex.hide{display:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.grid{grid-template-columns:1fr}}
+/* about */
+.abt{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,1fr) minmax(0,7fr);gap:24px}
+.abt .img{grid-column:1;aspect-ratio:4/5}
+.abt .tx{grid-column:3}
+.abt .lead{font:500 clamp(24px,2.4vw,34px)/1.15 var(--sans);letter-spacing:-.03em;margin:0 0 22px;max-width:26ch}
+.abt p{font-size:17px;line-height:1.55;color:var(--ink-2)}
+.fx{display:grid;grid-template-columns:140px 1fr;gap:10px 18px;margin:26px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:15px}
+.fx dt{color:var(--mute)}.fx dd{margin:0}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin-top:24px}
+.how div{padding:12px 0;border-top:1px solid var(--line);font-size:14.5px;color:var(--ink-2)}
+.how b{display:block;font-weight:500;color:var(--ink)}
+@media(max-width:900px){.abt{grid-template-columns:1fr}.abt .img,.abt .tx{grid-column:1}.abt .img{max-width:380px}}
+/* contact */
+.cta{margin-top:clamp(96px,12vw,180px);background:var(--ink);color:#fafafa;padding:clamp(72px,9vw,140px) var(--pad)}
+.cta h2{font:500 clamp(40px,6vw,88px)/.95 var(--sans);letter-spacing:-.045em;max-width:14ch}
+.cta p{font-size:18px;color:#bdbdbd;margin:20px 0 28px}
+.cta .mail{display:inline-block;font:500 clamp(22px,2.6vw,36px) var(--sans);letter-spacing:-.02em;color:#fff;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:#666;word-break:break-all}
+.cta .row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;margin-top:28px;font-size:15px;color:#bdbdbd}
+.cta .row a,.cta .row button{color:#fff;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#666;min-height:44px}
+.cta .phx{color:#bdbdbd;background:rgba(255,255,255,.08)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}a:hover .img img{transform:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="Divya Koppikar, home"><b>Divya Koppikar</b></a>
+  <button class="burger" id="burger" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav class="links" id="links" aria-label="Main">
+   <a href="#work" data-s="work">Work</a>
+   <a href="#growth" data-s="growth">Growth</a>
+   <a href="#writing" data-s="writing">Writing</a>
+   <a href="#explorations" data-s="explorations">Explorations</a>
+   <a href="#about" data-s="about">About</a>
+   <a href="#resume">Résumé</a>
+   <a href="#contact" data-s="contact" class="cv">Contact</a>
+  </nav>
+ </div>
+</header>
+
+<main id="main" class="home">
+<section class="hx5" id="top" aria-labelledby="h1">
+ <img src="img/hero-terrain.webp" alt="Aerial view of folded green and stone terrain" fetchpriority="high">
+ <p class="hc">Generated terrain image · placeholder for a field photograph</p>
+ <div class="in">
+  <h1 id="h1">Curious by nature. Building by design.</h1>
+  <div class="row">
+   <p>I’m Divya, a product designer at Nirixense. I find out how things work, from bridges that report their own strain to the inside of a concrete block, then design what helps people understand them.</p>
+   <div class="acts"><a class="hbtn w" href="#work">See the work</a><a class="tl" href="#about">About me</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="work">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl">Selected work</p><h2>Four investigations</h2></div><p>Each one started as a question I couldn’t leave alone. Open a project for the full case study.</p></div>
+  <div class="works" id="works"></div>
+ </div>
+</section>
+
+<section class="sec" id="growth">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl">Growth</p><h2>How I’m learning</h2></div><p>Skills, courses and milestones, year by year. Gaps are marked where I still need to fill them in.</p></div>
+  <div class="gw">
+   <figure style="margin:0"><div class="img"><img src="img/rings.webp" alt="Cross-section of a tree trunk showing its growth rings" loading="lazy"></div><figcaption class="cap"><b>Generated image.</b> One ring for every year.</figcaption></figure>
+   <div>
+    <ol class="yrs" id="yrs"></ol>
+    <details class="gtm"><summary>Also at work: how technical products reach people</summary><div class="in" id="gtm"></div></details>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="writing">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl">Writing</p><h2>Notes I’m working out</h2></div><p>Things I’ve been thinking about and trying to make sense of. Most are drafts, and they’re marked that way.</p></div>
+  <div class="flt" id="nfil" role="group" aria-label="Filter notes"><button aria-pressed="true" data-k="All">All</button><button aria-pressed="false" data-k="Industry">Industry</button><button aria-pressed="false" data-k="Personal">Personal</button></div>
+  <ol class="notes" id="notes"></ol>
+ </div>
+</section>
+
+<section class="sec" id="explorations">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl">Explorations</p><h2>Small experiments</h2></div><p>Competitions, side investigations and things I made to find something out. The images are generated textures standing in for real project images.</p></div>
+  <div class="flt" id="cfil" role="group" aria-label="Filter experiments"></div>
+  <div class="grid" id="cab"></div>
+ </div>
+</section>
+
+<section class="sec" id="about">
+ <div class="wrap">
+  <div class="head rv"><div><p class="lbl">About</p><h2>Hi, I’m Divya</h2></div><p></p></div>
+  <div class="abt">
+   <figure style="margin:0"><div class="img phimg">[Portrait of Divya, ideally working or in the field]</div><figcaption class="cap">Mumbai · English, Hindi, some German</figcaption></figure>
+   <div class="tx">
+    <p class="lead">I studied Humanising Technology, and I still treat it as a job description.</p>
+    <p>Take something technical, find the people inside it, and make it understandable enough to act on. Today that means structural health monitoring at Nirixense, an IIT Bombay-incubated company building connected sensing for infrastructure. Before that: healthcare and financial well-being at Saathealth, fintech at Unitres Tech, wayfinding for Kansa, and digital work for Child Help Foundation.</p>
+    <div class="how" id="how"></div>
+    <dl class="fx"><dt>Education</dt><dd>B.Des. Humanising Technology, NMIMS School of Design, 2021–2025 · Silver Medalist, Dean’s List</dd><dt>Tools</dt><dd>Figma and ProtoPie to shape and test, Framer and Rive for motion, p5.js and a little HTML/CSS to sketch in code, Fusion 360 for physical form, Claude and NotebookLM to research faster</dd><dt>Off the clock</dt><dd><span class="phx">[Add personal interests, in your own words]</span></dd></dl>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="cta" id="contact">
+ <div class="wrap">
+  <p class="lbl" style="color:#9a9a9a">Contact</p>
+  <h2>Found something curious?</h2>
+  <p>A system that needs untangling, data that needs explaining, or an idea worth prototyping. Write to me.</p>
+  <a class="mail" href="mailto:divya.dezine@gmail.com">divya.dezine@gmail.com</a>
+  <div class="row"><button id="copyMail" type="button">Copy address</button><a href="#resume">Read the résumé</a><span>LinkedIn <span class="phx">[add URL]</span></span><span>Mumbai · IST, UTC+5:30</span></div>
+ </div>
+</section>
+</main>
+
+<div id="detail" hidden></div>
+
+<footer><nav aria-label="Footer"><a href="#top">Home</a><a href="#work">Work</a><a href="#growth">Growth</a><a href="#writing">Writing</a><a href="#explorations">Explorations</a><a href="#about">About</a><a href="#contact">Contact</a><a href="#resume">Resume</a></nav><span>Divya Koppikar · Mumbai · <span style="color:var(--moss)">●</span> existing <span style="color:var(--acc)">●</span> proposed ○ exploration · placeholders marked [like this]</span></footer>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Enlarged view"><div class="in"><button class="x" id="lbx">Close ✕</button><div id="lbc"></div></div></div>
+<button class="totop" id="totop" aria-label="Back to top">↑</button>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ST={existing:'Existing',progress:'In progress',proposed:'Proposed',exploration:'Exploration',placeholder:'Placeholder'};
+const chip=(s,t)=>`<span class="chip s-${s}">${t||ST[s]}</span>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- PROJECTS (home) ---------- */
+const phx=t=>`<span class="phx">[${t}]</span>`;
+const PROJ=[
+ {id:'work-field-to-decision',n:'01',th:'th-shm',title:'From the field to the decision',sub:'Designing a connected structural health monitoring experience.',prob:'Structural health monitoring generates continuous sensor data from bridges and buildings, but engineers need to know what to trust and what to do about it.',cat:'Product Design / Industrial IoT / B2B SaaS',role:'Product Designer, Nirixense Technologies, within product, R&amp;D and engineering teams',st:'progress',stl:'In progress · flagship',
+  intro:'Nirixense, an IIT Bombay-incubated deep-tech company, is building a connected hardware-software platform for structural health monitoring and non-destructive testing. I contribute to its 0-to-1 product design: turning field operations, devices and structural data into one system people can rely on.',
+  q:'How might fragmented field operations, connected sensors and complex structural data become a reliable monitoring and decision-support system?',
+  meta:[['Role','Product Designer'],['Organisation','Nirixense Technologies · IIT Bombay-incubated'],['Timeline','Role since Jul 2025 · '+'<span class="phx">[Add project timeline]</span>'],['Project type','0-to-1 B2B platform, hardware + software'],['Tools / methods','<span class="phx">[Add tools / methods]</span>'],['Status','<span class="chip s-progress">In progress</span>']]},
+ {id:'work-seeing-what-concrete-hides',n:'02',th:'th-tomo',title:'Seeing what concrete hides',sub:'Building an internal 3D environment to explore ultrasonic tomography data at Nirixense.',prob:'Tomographer: an internal tool that lets the engineering and R&amp;D team explore ultrasonic tomography data of concrete in an interactive 3D environment.',cat:'Scientific Visualization / 3D Interaction / Internal Tools',role:'Product Design, UX Research &amp; Technical Visualisation',st:'existing',stl:'Internal tool · Nirixense',
+  nav:['Introduction','01 The internal need','02 Understanding the technology','03 Exploring the possibilities','04 Building Tomographer','05 The technical workflow','06 Outcomes & learnings','07 Where it goes next'],
+  intro:'Tomographer is an internal visualisation and experimentation tool developed at Nirixense to explore ultrasonic tomography and the visual representation of concrete’s internal structure. The project explored how complex inspection data could be translated into an interactive 3D environment, giving the engineering and R&amp;D team a more intuitive way to examine spatial information, experiment with visualisation approaches and understand the possibilities of volumetric inspection.',
+  q:'How might we build an internal tool that makes ultrasonic tomography data easier to visualise, navigate and experiment with?',
+  meta:[['Organisation','Nirixense Technologies'],['Role','Product Design, UX Research &amp; Technical Visualisation'],['Project type','Internal engineering tool'],['Domain','Non-Destructive Testing / Ultrasonic Tomography'],['Primary users','Internal engineering and R&amp;D team'],['Platform','Browser-based 3D environment'],['Status','<span class="chip s-existing">Internal tool</span> <span class="phx">[implementation details to document]</span>']]},
+ {id:'work-knowing-what-to-fix',n:'03',th:'th-roi',title:'Knowing what to fix, and when',sub:'Turning asset information into actionable maintenance intelligence.',prob:'Asset owners have limited budgets and many structures; monitoring data rarely arrives framed as a maintenance priority or a financial trade-off.',cat:'Product Strategy / Data Visualization / Decision Support',role:'Product Designer, asset views, risk and scenario concepts',st:'proposed',stl:'Exploratory · proposed',
+  intro:'A decision-support direction that connects what we know about an asset’s condition to where it sits on risk, and what each maintenance option would mean operationally and financially. Most of it is proposed, and the page says so wherever it applies.',
+  q:'How can complex asset information help people understand condition, assess risk and prioritise maintenance?',
+  meta:[['Role','Product Designer'],['Organisation','<span class="phx">[Add organisation / context]</span>'],['Timeline','<span class="phx">[Add project timeline]</span>'],['Project type','Decision support · data visualisation'],['Tools / methods','<span class="phx">[Add tools / methods]</span>'],['Status','<span class="chip s-proposed">Exploratory · proposed</span>']]},
+ {id:'work-testing-with-synthetic-data',n:'04',th:'th-syn',title:'Testing ideas with synthetic data',sub:'Exploring how synthetic data can support interface experimentation and evaluation.',prob:'Can we test whether an interface helps people find what matters before representative real-world data exists?',cat:'Research / Experiment Design / Data',role:'Designer &amp; experimenter',st:'progress',stl:'In progress',
+  intro:'A small research project rather than a redesign. Synthetic data makes it possible to control exactly what is “true” in a scenario, inject the rare and messy cases on purpose, and then ask whether an interface helps someone find them.',
+  q:'How can we test interface assumptions and explore edge cases when representative real-world data is limited?',
+  meta:[['Role','Designer &amp; experimenter'],['Organisation','<span class="phx">[Add context: independent or Nirixense]</span>'],['Timeline','<span class="phx">[Add project timeline]</span>'],['Project type','Research · experiment design'],['Tools / methods','Seeded data generator, interface variants · <span class="phx">[add]</span>'],['Status','<span class="chip s-progress">In progress</span>']]}];
+/* tiny seeded RNG */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function series(n,seed,amp=1){const r=rng(seed);let v=0;return Array.from({length:n},(_,i)=>{v+= (r()-.5)*.6*amp;v*=.92;return Math.sin(i/7)*.8*amp+v+(r()-.5)*.25*amp})}
+function lineChart(svg,data,o={}){const draw=()=>{if(!svg.isConnected)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const pad={l:o.small?4:36,r:8,t:10,b:o.small?4:22};
+ const vals=data.filter(Number.isFinite);const mn=Math.min(...vals)-.2,mx=Math.max(...vals)+.2,X=i=>pad.l+i/(data.length-1)*(W-pad.l-pad.r),Y=v=>pad.t+(1-(v-mn)/(mx-mn))*(H-pad.t-pad.b);
+ let pen=false;const d=data.map((v,i)=>{if(!Number.isFinite(v)){pen=false;return ''}const c=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true;return c}).join('');
+ let s='';if(o.band){s+=`<rect x="${pad.l}" y="${Y(o.band[1])}" width="${W-pad.l-pad.r}" height="${Y(o.band[0])-Y(o.band[1])}" fill="var(--moss)" opacity=".12"/>`}
+ if(!o.small){for(let k=0;k<4;k++){const y=pad.t+k*(H-pad.t-pad.b)/3;s+=`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y}" y2="${y}" stroke="var(--line)"/>`}
+  if(o.ylab)s+=`<text x="0" y="${pad.t+4}" font-size="11" font-family="var(--mono)" fill="var(--mute)">${o.ylab}</text>`;
+  if(o.xlab&&W>520)o.xlab.forEach((t,i)=>s+=`<text x="${pad.l+i/(o.xlab.length-1)*(W-pad.l-pad.r)}" y="${H-4}" font-size="11" font-family="var(--mono)" fill="var(--mute)" text-anchor="${i===0?'start':i===o.xlab.length-1?'end':'middle'}">${t}</text>`)}
+ s+=`<path d="${d}" fill="none" stroke="${o.color||'var(--ink)'}" stroke-width="${o.small?1.4:1.6}"/>`;
+ (o.flags||[]).forEach(i=>{s+=`<circle cx="${X(i)}" cy="${Y(data[i])}" r="${o.small?3:4.5}" fill="var(--acc)" stroke="var(--bg)" stroke-width="1.5"/>`});
+ if(o.peak){const pi=data.indexOf(Math.max(...vals));s+=`<circle cx="${X(pi)}" cy="${Y(data[pi])}" r="5" fill="none" stroke="var(--acc)" stroke-width="2"/>`;if(W>420)s+=`<text x="${Math.min(X(pi)+8,W-60)}" y="${Y(data[pi])-8}" font-size="11" font-family="var(--mono)" fill="var(--acc)">peak</text>`}
+ svg.innerHTML=s};const ro=new ResizeObserver(draw);ro.observe(svg);draw();return draw}
+/* ---------- SYNTHETIC CONCRETE VOLUME (used by preview + viewer) ---------- */
+const VOIDS=[{x:.32,y:.5,z:.5,r:.09,l:'Low-reflection zone A'},{x:.7,y:.3,z:.62,r:.065,l:'Low-reflection zone B'}];
+const REBAR=[.2,.4,.6,.8],RZ=.18,BW=.9;
+function hash(x,y,z){const s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s)}
+function vol(x,y,z){let v=.16+.1*hash(x,y,z)+.04*Math.sin(x*40+z*23);
+ for(const ry of REBAR){const d=Math.hypot(y-ry,z-RZ);v+=d<.025?.85:.4*Math.exp(-(((d-.025)/.02)**2))}
+ for(const o of VOIDS){const d=Math.hypot(x-o.x,y-o.y,z-o.z);if(d<o.r)v=.04+.05*hash(x,z,y);else v+=.7*Math.exp(-(((d-o.r)/.014)**2))}
+ v+=.75*Math.exp(-(((z-BW)/.016)**2));return Math.min(1,v)}
+const CM=[[0,[14,17,16]],[.25,[31,58,51]],[.5,[111,143,127]],[.75,[233,223,198]],[1,[214,96,112]]];
+function cmap(v){for(let i=1;i<CM.length;i++){if(v<=CM[i][0]){const [a,ca]=CM[i-1],[b,cb]=CM[i];const t=(v-a)/(b-a);return ca.map((c,k)=>c+(cb[k]-c)*t)}}return CM[4][1]}
+function renderSlice(cv,plane,pos,ann,cm=cmap){if(!cv.isConnected)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;const dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;
+ const RW=220,RH=Math.round(RW*h/w);const off=document.createElement('canvas');off.width=RW;off.height=RH;const ox=off.getContext('2d');const img=ox.createImageData(RW,RH);
+ for(let j=0;j<RH;j++)for(let i=0;i<RW;i++){const u=i/(RW-1),q=j/(RH-1);let x,y,z;
+  if(plane==='side'){x=u;z=q;y=pos}else if(plane==='top'){x=u;y=q;z=pos}else{y=u;z=q;x=pos}
+  const c=cm(vol(x,y,z));const k=(j*RW+i)*4;img.data[k]=c[0];img.data[k+1]=c[1];img.data[k+2]=c[2];img.data[k+3]=255}
+ ox.putImageData(img,0,0);const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(off,0,0,cv.width,cv.height);
+ if(!ann)return;g.scale(dpr,dpr);g.font='500 11px "Geist Mono",monospace';g.lineWidth=1.2;
+ const lab=(t,x,y)=>{const tw=g.measureText(t).width;const lx=Math.min(Math.max(x,6),w-tw-14);g.fillStyle='rgba(13,15,14,.82)';g.fillRect(lx,y-14,tw+10,18);g.fillStyle='#e9e3d6';g.fillText(t,lx+5,y-1)};
+ for(const o of VOIDS){let d,cx,cy;if(plane==='side'){d=Math.abs(pos-o.y);cx=o.x;cy=o.z}else if(plane==='top'){d=Math.abs(pos-o.z);cx=o.x;cy=o.y}else{d=Math.abs(pos-o.x);cx=o.y;cy=o.z}
+  if(d<o.r){const rr=Math.sqrt(o.r*o.r-d*d);g.strokeStyle='#e08a95';g.setLineDash([4,3]);g.beginPath();g.ellipse(cx*w,cy*h,rr*w+4,rr*h+4,0,0,7);g.stroke();g.setLineDash([]);lab(o.l+' (illustrative)',cx*w+rr*w+8,cy*h)}}
+ if(plane!=='top'){g.strokeStyle='rgba(233,223,198,.5)';g.setLineDash([2,4]);g.beginPath();g.moveTo(0,RZ*h);g.lineTo(w,RZ*h);g.moveTo(0,BW*h);g.lineTo(w,BW*h);g.stroke();g.setLineDash([]);lab('Reinforcement layer',8,RZ*h-6);lab('Back wall',8,BW*h-6)}
+ g.setTransform(1,0,0,1,0,0)}
+/* ---------- WRITING ---------- */
+const NOTES=[
+ {id:'ai-stop-ask',t:'When should AI stop and ask?',kind:'Personal',th:'Human oversight',st:'Draft concept',q:'An agent that never asks is reckless; one that always asks is useless. Where is the line, and who draws it?',o:['Cost of being wrong vs cost of interrupting','Confidence is not the same as competence','Designing the interruption itself: what does a good question look like?','Examples from monitoring: when a system should escalate, not decide']},
+ {id:'interface-not-fixed',t:"When the interface isn't fixed anymore.",kind:'Personal',th:'Generative interfaces',st:'Draft concept',q:'If the UI is generated for each task, what does a designer actually design?',o:['From screens to constraints, grammars and defaults','Consistency when nothing is static','Where learnability goes when layouts move']},
+ {id:'approval-buttons',t:'The problem with turning humans into approval buttons.',kind:'Personal',th:'Agentic UX',st:'Draft concept',q:'"Human in the loop" often means a person clicking OK on something they cannot evaluate.',o:['Rubber-stamping and automation bias','What a reviewer needs to actually review','Accountability when the human only approved']},
+ {id:'cant-see',t:"Designing for things you can't see.",kind:'Industry',th:'Engineering & systems',st:'Draft concept',q:'Strain inside a beam, a void inside concrete, a node that dropped offline overnight: how do you design for invisible states?',o:['Making absence visible: missing data as a state, not a blank','Spatial metaphors for internal conditions','Where visualisation stops and interpretation begins']},
+ {id:'trust-sensor',t:'A sensor is only useful if you can trust its data.',kind:'Industry',th:'Trust & accountability',st:'Draft concept',q:'Calibration, connectivity and context decide whether a reading is evidence or noise.',o:['The chain of custody for a single reading','Status design: online is not the same as reliable','Baselines and why "normal" needs a definition']},
+ {id:'shortcut-normal',t:'When a shortcut becomes normal.',kind:'Personal',th:'Automation',st:'Draft concept',q:'Workarounds quietly become the process. What happens when automation is built on top of them?',o:['Normalisation of deviance, in plain terms','Spotting the workaround in research','Failure recovery when the shortcut fails']},
+ {id:'industry-1',t:'Industry article — title to add',kind:'Industry',th:'Engineering & systems',st:'Placeholder',q:'Slot for a published industry article (see Growth → Thought leadership).',o:['Add the real title, date, reading time and LinkedIn link'],ph:true},
+ {id:'industry-2',t:'Industry article — title to add',kind:'Industry',th:'AI-native design',st:'Placeholder',q:'Slot for a published industry article.',o:['Add the real title, date, reading time and LinkedIn link'],ph:true}];
+/* ---------- EXPLORATIONS ---------- */
+const XS=[
+ {t:'Genomics visualization',c:'Visualization',st:'exploration',d:'An investigation into making genomic data legible: structure, scale and pattern for people who are not specialists.',sz:'w',art:'dna'},
+ {t:'Healthcare AI evaluation',c:'Health',st:'exploration',d:'Looking at how AI outputs in healthcare contexts could be evaluated, and what a reviewer needs to see to judge them.',art:'eval'},
+ {t:'Bright',c:'Accessibility',st:'existing',stl:'Completed · Emerge ’26',d:'Accessible STEM learning for visually impaired students, researched and designed with input from 27 students and 6 teachers; reported an average rating of 4.2/5.',sz:'t',art:'bright'},
+ {t:'The Self Gauge',c:'Research',st:'existing',stl:'Paper · IndiaHCI 2024',d:'Presented as a paper at IndiaHCI 2024. Summary to add.',art:'gauge'},
+ {t:'Safarnaama',c:'Uncategorised',st:'placeholder',stl:'Details to add',d:'One-line description to add.',art:'path'},
+ {t:'SewaGuard',c:'Uncategorised',st:'placeholder',stl:'Details to add',d:'One-line description to add.',art:'shield'},
+ {t:'DigiNaka / 7th Sense',c:'Uncategorised',st:'placeholder',stl:'Details to add',d:'One-line description to add.',sz:'w',art:'grid'},
+ {t:'Financial risk calculators',c:'Data',st:'existing',stl:'Completed',d:'Product experiences for financial-risk calculations in civil bridge investment projects, and a credit-score application for a healthcare startup.',art:'bars'},
+ {t:'Kansa wayfinding',c:'Visual',st:'existing',stl:'Completed',d:'Brand identity and wayfinding concepts for a hardware retail environment, applying visual hierarchy to customer-facing spaces.',art:'arrow'}];
+function xart(a,i){const r=rng(i+11);const ink='var(--ink)',acc='var(--acc)',m='#a39b8f';
+ if(a==='dna')return Array.from({length:40},(_,k)=>{const x=10+k*2.1,y1=50+28*Math.sin(k/3),y2=50-28*Math.sin(k/3);return `<line x1="${x}" x2="${x}" y1="${y1}" y2="${y2}" stroke="${k%5?ink:acc}" stroke-width=".6" opacity=".6"/><circle cx="${x}" cy="${y1}" r="1.3" fill="var(--acc)" opacity=".7"/><circle cx="${x}" cy="${y2}" r="1.3" fill="${ink}"/>`}).join('');
+ if(a==='eval')return Array.from({length:6},(_,k)=>`<rect x="12" y="${14+k*13}" width="${18+r()*48}" height="7" fill="${k===2?acc:'var(--mute)'}" opacity="${k===2?1:.45}"/><text x="${88}" y="${20+k*13}" font-size="5" font-family="monospace" fill="var(--mute)" text-anchor="end">c${k+1}</text>`).join('');
+ if(a==='bright')return Array.from({length:6},(_,k)=>Array.from({length:4},(_,j)=>`<circle cx="${24+j*17}" cy="${18+k*14}" r="${(k*4+j)%3?3.4:2}" fill="${(k*4+j)%3?ink:'none'}" stroke="${ink}"/>`).join('')).join('')+`<circle cx="75" cy="88" r="5" fill="${acc}"/>`;
+ if(a==='gauge')return `<path d="M20 70 A30 30 0 0 1 80 70" fill="none" stroke="var(--line)" stroke-width="8"/><path d="M20 70 A30 30 0 0 1 62 43" fill="none" stroke="${m}" stroke-width="8"/><line x1="50" y1="70" x2="64" y2="46" stroke="${acc}" stroke-width="2"/><circle cx="50" cy="70" r="3" fill="${ink}"/>`;
+ if(a==='path')return `<path d="M8 80 Q30 20 50 50 T92 22" fill="none" stroke="${ink}" stroke-dasharray="3 3"/>`+[[8,80],[50,50],[92,22]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="${k===2?acc:m}"/>`).join('');
+ if(a==='shield')return `<path d="M50 14 L78 24 V50 C78 70 64 82 50 88 C36 82 22 70 22 50 V24 Z" fill="none" stroke="${ink}" stroke-width="1.5"/><path d="M38 52 L47 61 L64 42" fill="none" stroke="${acc}" stroke-width="3"/>`;
+ if(a==='grid')return Array.from({length:60},(_,k)=>`<rect x="${6+(k%15)*6}" y="${20+Math.floor(k/15)*15}" width="4.5" height="${4+r()*9}" fill="${r()>.88?acc:ink}" opacity="${.3+r()*.6}"/>`).join('');
+ if(a==='bars')return Array.from({length:9},(_,k)=>{const h=15+r()*55;return `<rect x="${12+k*9}" y="${85-h}" width="6" height="${h}" fill="${k===6?acc:m}" opacity=".85"/>`}).join('')+`<line x1="8" x2="94" y1="85" y2="85" stroke="${ink}"/>`;
+ return `<path d="M18 50 H70 M56 34 L72 50 L56 66" fill="none" stroke="${ink}" stroke-width="6"/><rect x="10" y="20" width="80" height="60" fill="none" stroke="${acc}" stroke-width="1"/>`}
+/* ---------- HOME v5 · image-led (style.md) ---------- */
+const PLATE_TXT=[
+ {d:'Sensors on a bridge produce numbers all day. I help design the system that turns them into something an engineer can trust and act on.',m:[['Collected at','Nirixense Technologies'],['Study of','Field data, sensor networks, monitoring, decisions'],['Role','Product designer']],st:'In progress',f:1,cap:[['fig. 1 · deck strain, pier tilt, one gateway',3,6]],hint:'Hover: follow the signal to the gateway'},
+ {d:'Tomographer: an internal 3D tool, built so our engineering team could look inside concrete and explore ultrasonic tomography data spatially.',m:[['Collected at','Nirixense Technologies'],['Study of','Scientific visualisation, 3D interaction, ultrasonic tomography'],['Role','Product design, UX research, technical visualisation']],st:'Internal tool',f:1,cap:[],hint:'Hover: move the section plane through the core'},
+ {d:'Budgets are finite and structures are many. A proposed way to move from an asset’s condition to what to fix first, and why.',m:[['Collected at',phx('Add context')],['Study of','Infrastructure assets, risk, maintenance priority, ROI'],['Role','Product designer']],st:'Proposed',f:0,cap:[['fig. 3 · hypothetical assets, ringed by risk',4,90]],hint:'Hover: risk rings widen'},
+ {d:'When real data is scarce, I generate my own, with the answers hidden inside, to test whether an interface helps people find them.',m:[['Collected at',phx('Independent or Nirixense?')],['Study of','Experiment design, synthetic data, interface testing'],['Role','Designer and experimenter']],st:'In progress',f:1,cap:[],hint:'Hover: the planted seeds reveal themselves'}];
+
+(()=>{const T=PLATE_TXT;const meta=i=>`<dl>${T[i].m.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>`;
+ const lab=i=>`<p class="lbl">${T[i].st} · ${T[i].m.find(m=>m[0]==='Study of')?.[1].split(',')[0]||''}</p>`;
+ const img=(src,alt,cls='')=>`<div class="img ${cls}"><img src="img/${src}" alt="${alt}" loading="lazy"></div>`;
+ const more='<span class="more">Read the case study</span>';
+ const P=PROJ;
+ $('#works').innerHTML=
+ `<a class="pj p1 rv" href="#${P[0].id}">${img('concrete.webp','Close-up of a concrete surface with exposed aggregate')}<div class="t1">${lab(0)}<h3>${P[0].title}</h3><p class="cap"><b>Generated image.</b> Placeholder for a photo of sensors installed on a structure.</p></div><div class="t2"><p class="d">${T[0].d}</p>${meta(0)}${more}</div></a>`+
+ `<a class="pj p2 rv" href="#${P[1].id}"><figure style="margin:0;grid-column:1/8">${img('tomographer-slice.webp','A section through a synthetic concrete volume, with a low-reflection zone outlined')}<figcaption class="cap"><b>From the case-study prototype.</b> Synthetic volume, illustrative data, not Tomographer output.</figcaption></figure><div class="tx">${lab(1)}<h3>${P[1].title}</h3><p class="d">${T[1].d}</p>${meta(1)}${more}</div></a>`+
+ `<a class="pj p3 rv" href="#${P[2].id}"><div class="tx">${lab(2)}<h3>${P[2].title}</h3><p class="d">${T[2].d}</p>${meta(2)}${more}<p class="cap"><b>Generated image.</b> Terrain standing in for an asset map.</p></div>${img('assets-terrain.webp','Aerial view of hilly terrain')}</a>`+
+ `<a class="pj p4 rv" href="#${P[3].id}"><div class="tx">${lab(3)}<h3>${P[3].title}</h3><p class="d">${T[3].d}</p>${meta(3)}${more}</div><div class="strip">${img('synthetic-field.webp','Clusters of generated points on black, with a few brighter planted points')}${img('dunes.webp','Wind ripples in sand')}${img('water.webp','Ripples on water')}</div><p class="cap" style="grid-column:1/-1;margin:0"><b>Generated images.</b> A seeded point field, and natural patterns that look random but follow rules.</p></a>`})();
+const YEARS=[
+ ['2021',[['Began','B.Des. in Humanising Technology, NMIMS School of Design']]],
+ ['2022',[['Studio years',phx('Add what you learned or made this year')]]],
+ ['2023',[['Internship','Child Help Foundation: digital health surveys, website work, editorial layouts']]],
+ ['2024',[['Internship','Unitres Tech: trading and API product flows, built with engineers'],['Paper','Presented The Self Gauge at IndiaHCI 2024'],['Award','Bronze, YUJ UXplorer 2024'],['Visual design','Kansa: brand identity and wayfinding for hardware retail'],['Internship','Saathealth, from November: health and financial well-being journeys']]],
+ ['2025',[['Graduated','Silver Medalist, Dean’s List'],['Joined','Nirixense Technologies as a product designer, in July'],['Award','Grand Finalist, Service Design Competition 2025'],['Learning','Structural monitoring and NDT, and how technical products are positioned and sold']]],
+ ['2026',[['Project','Bright: accessible STEM learning, Emerge ’26'],['Building','Tomographer and the SHM platform at Nirixense'],['Now learning',phx('Add what you’re learning now')]]]];
+$('#yrs').innerHTML=YEARS.map(([yr,e])=>`<li><span class="y">${yr}</span><ul>${e.map(([a,b])=>`<li><span>${a}</span><div>${b}</div></li>`).join('')}</ul></li>`).join('')+`<li><span class="y" style="font-size:20px">Undated</span><ul><li><span>Recognition</span><div>Finalist, Smart India Hackathon Grand Finale · Special Mention, Protothon · Best Idea &amp; UI Design, Vaayu Zest ${phx('add years')}</div></li></ul></li>`;
+$('#gtm').innerHTML=[['Understanding the market','Market, competitor and tender-bidding research'],['Positioning the product','Narratives, value propositions, sector-specific messaging'],['Building the digital presence','The Nirixense website: IA, product pages, application journeys'],['Technical storytelling','Application notes, datasheets, explainers, documentation'],['Thought leadership','Researching, structuring, writing and editing articles']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('')+`<p class="cap" style="grid-column:1/-1">Product communication and go-to-market work at Nirixense. Article titles and links ${phx('to add')}</p>`;
+/* writing */
+(()=>{let k='All';const draw=()=>{$('#notes').innerHTML=NOTES.filter(n=>k==='All'||n.kind===k).map(n=>`<li><a href="#note-${n.id}"><b>${n.t}</b><span class="th">${n.th}</span><span>${n.ph?'Empty slot':'Draft'}</span></a></li>`).join('')};
+ $('#nfil').onclick=e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.k;$$('#nfil button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};draw()})();
+/* explorations */
+(()=>{const TX=['moss','bark','strata','water','dunes','concrete','rings','assets-terrain','synthetic-field'];const cats=['All',...new Set(XS.map(x=>x.c))];
+ $('#cfil').innerHTML=cats.map(c=>`<button aria-pressed="${c==='All'}" data-c="${c}">${c}</button>`).join('');
+ $('#cab').innerHTML=XS.map((x,i)=>`<article class="ex" data-c="${x.c}"><div class="img"><img src="img/${TX[i%TX.length]}.webp" alt="" loading="lazy"></div><h4>${x.t}</h4><p>${x.d}</p><div class="m"><span>${x.c}</span><span>${x.stl||ST[x.st]}</span></div></article>`).join('');
+ $('#cfil').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=b.dataset.c;$$('#cfil button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.ex').forEach(d=>d.classList.toggle('hide',c!=='All'&&d.dataset.c!==c))}})();
+/* about + contact */
+$('#how').innerHTML=[['Curiosity','Ask how it works before how it looks'],['Research','Learn the domain well enough to argue about it'],['Systems thinking','Map entities and dependencies first'],['Prototyping','Make it real in the cheapest medium'],['Experimentation','Test assumptions, say what can’t be proven'],['Communication','Write and draw so others can use it']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+$('#copyMail').onclick=async e=>{try{await navigator.clipboard.writeText('divya.dezine@gmail.com');e.target.textContent='Copied'}catch(_){e.target.textContent='Select the address above'}};
+const rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.06});
+$$('.rv').forEach(el=>rvIO.observe(el));
+
+/* ---------- CASE-STUDY TEMPLATE ---------- */
+const S=(n,t,inner,cls='')=>`<section class="cs ${cls}" id="cs${n}"><div class="wrap"><div class="cs-h"><span class="cs-n">${n}</span><h2>${t}</h2></div>${inner}</div></section>`;
+const flow=(arr,o={})=>`<div class="flow">${arr.map((a,i)=>`${i?'<span class="fa" aria-hidden="true">→</span>':''}<div class="fn"><small>${String(i+1).padStart(2,'0')}</small><b>${a[0]}</b>${a[1]?`<span>${a[1]}</span>`:''}</div>`).join('')}</div>${o.loop?`<p class="loopnote">↺ ${o.loop}</p>`:''}`;
+const fig=(inner,n,cap,why,cls='')=>`<figure class="fg ${cls}">${inner}<figcaption><b>Fig. ${n}</b>${cap}${why?` <span>${why}</span>`:''}</figcaption></figure>`;
+const shot=(label,notes=[])=>`<div class="shotwrap"><button class="frame" data-lb aria-label="Enlarge: ${label}"><span class="fbar"><i></i><i></i><i></i><em>${label}</em></span><span class="fin">[Insert screenshot: ${label}]</span>${notes.map((t,i)=>`<span class="pinn" style="left:${t[1]}%;top:${t[2]}%">${i+1}</span>`).join('')}</button>${notes.length?`<ol class="anno">${notes.map(t=>`<li>${t[0]}</li>`).join('')}</ol>`:''}</div>`;
+const slot=(label,txt,k)=>`<div class="seq-row"><div class="sk"><span>[Insert ${label}]</span></div><div><span class="meta">Artefact ${String(k).padStart(2,'0')}</span><p class="lede" style="margin-top:6px">${txt}</p></div></div>`;
+const qblock=(q,a)=>`<p class="bigq">${q}</p><div class="qgrid">${[['What prompted it',a[0]],['Why it mattered',a[1]],['Who it affects',a[2]],["What wasn't working or understood",a[3]]].map(([k,v])=>`<div><span class="meta">${k}</span><p>${v}</p></div>`).join('')}</div>`;
+const orow=(k,v)=>`<div class="orow"><span class="meta">${k}</span><div>${v}</div></div>`;
+const tensions=arr=>`<div class="tens">${arr.map(([a,b,c])=>`<div><p class="tv"><span>${a}</span><i>vs</i><span>${b}</span></p><p class="mute">${c}</p></div>`).join('')}</div>`;
+const ftable=(rows,note)=>`<div class="scroll"><table class="evtbl"><thead><tr><th>Feature</th><th>Area</th><th>Status</th></tr></thead><tbody>${rows.map(([f,a,s])=>`<tr><td>${f}</td><td class="mute">${a}</td><td>${chip(s)}</td></tr>`).join('')}</tbody></table></div><p class="meta" style="margin-top:10px">${note||'Status tags are a first pass. Confirm each against the product before sharing.'}</p>`;
+const ulist=a=>`<ul class="items">${a.map(t=>`<li><span>${t}</span></li>`).join('')}</ul>`;
+const CSNAV=['Introduction','The question','Understanding the system','Exploring possibilities','Building the solution','How it works','Outcomes & learnings',"What's next"];
+function casePage(i,hero,secs){const p=PROJ[i],prev=PROJ[(i+3)%4],next=PROJ[(i+1)%4];
+ return `<article class="case ${p.th}"><header class="cs-hero" id="cs01"><div class="wrap">
+ <nav class="crumbs" aria-label="Breadcrumb"><a href="#top">Home</a><span>/</span><a href="#work">Work</a><span>/</span><span aria-current="page">${p.title}</span></nav>
+ <div class="cs-top"><div><p class="meta">${p.nav?'Project introduction':'01 — Project introduction'} · ${p.cat}</p><h1>${p.title}</h1><p class="sub">${p.sub}</p></div><div><p>${p.intro}</p><a class="back" href="#work">← Back to all work</a></div></div>
+ <div class="hero-vis">${hero}</div>
+ <dl class="mrow">${p.meta.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></header>
+ <nav class="csnav" aria-label="Case study sections"><div class="tabs">${(p.nav||CSNAV).map((t,k)=>`<button class="tab" data-to="cs${String(k+1).padStart(2,'0')}" aria-pressed="${k===0}">${p.nav?t:String(k+1).padStart(2,'0')+' '+t}</button>`).join('')}</div></nav>
+ ${secs}
+ <nav class="pn" aria-label="More case studies"><a href="#${prev.id}"><span class="meta">← Previous project · ${prev.n}</span><b>${prev.title}</b></a><a href="#${next.id}" class="nx"><span class="meta">Next project · ${next.n} →</span><b>${next.title}</b></a></nav></article>`}
+let csIO=null;
+function wireCase(){const nav=$('.csnav');nav.onclick=e=>{const b=e.target.closest('[data-to]');if(b)document.getElementById(b.dataset.to).scrollIntoView({behavior:reduce?'auto':'smooth'})};
+ if(csIO)csIO.disconnect();csIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('.csnav .tab').forEach(t=>{const on=t.dataset.to===e.target.id;t.setAttribute('aria-pressed',on);if(on&&nav.scrollWidth>nav.clientWidth)t.scrollIntoView({block:'nearest',inline:'nearest'})})}}),{rootMargin:'-40% 0px -55% 0px'});
+ $$('#detail .cs-hero, #detail .cs').forEach(s=>csIO.observe(s))}
+
+/* ---------- 01 · FIELD TO DECISION ---------- */
+const ECO=[['Physical asset','What is being protected, and how is it divided into zones and members?'],['Sensor','What does it measure, where is it mounted, and is it calibrated?'],['Node','Which sensors does it carry, and what power and firmware state is it in?'],['Gateway','Which nodes reach it, and what happens when connectivity drops?'],['Data','Is this reading complete, in range and traceable to its source?'],['Analysis','Which time window and baseline make this pattern meaningful?'],['Report','Who reads it, at what cadence, and what evidence must travel with it?'],['Engineering action','What decision does this support: inspect, repair, recalibrate or wait?']];
+function shmStatus(){const S0=['ok','ok','weak','ok','cal','ok','miss','ok','ok','ok','ok','weak','ok','ok','ok','cal','ok','ok','miss','ok','ok','ok','ok','ok'];
+ return `<div class="panel"><span class="tag">Illustrative node grid</span><div class="statusgrid" id="sg">${S0.map((s,i)=>`<button class="sg-${s}" data-s="${s}" aria-label="Node N${String(i+1).padStart(2,'0')}">N${String(i+1).padStart(2,'0')}</button>`).join('')}</div>
+ <div class="legend" style="margin-top:14px;font-size:13px"><span><b style="color:var(--moss)">●</b> Reporting</span><span><b style="color:light-dark(#b8901a,#e0c26a)">●</b> Weak link</span><span><b style="color:var(--acc)">●</b> Calibration due</span><span>◌ Missing data</span></div>
+ <div id="sgCap" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px;min-height:5em"></div></div>`}
+function shmAnalysis(){return `<div class="panel"><span class="tag">Illustrative analysis workspace · synthetic signal</span><div class="tabs" id="per">${['Session','Daily','Weekly'].map((p,i)=>`<button class="tab" aria-pressed="${i===0}" data-p="${i}">${p}</button>`).join('')}<label class="tog" style="margin-left:auto"><input type="checkbox" id="cmp"> Compare with previous period</label></div><div class="fig" style="min-height:300px;margin-top:12px"><svg id="anChart" role="img" aria-label="Synthetic trend chart"></svg></div><p class="meta" id="anCap" style="margin:8px 0 0"></p></div>`}
+function initSHM(){
+ const D={ok:'Reporting normally. Recent packets; calibration current.',weak:'Weak link to gateway. Readings arrive late or in bursts; gaps need care.',cal:'Calibration due. Data still flows, but should be flagged in reports.',miss:'No readings in the selected window. Absence is a state, not a blank chart.'};
+ const sg=$('#sg');const pick=b=>{$$('#sg button').forEach(x=>x.classList.toggle('sel',x===b));$('#sgCap').innerHTML=`<b style="font:400 22px var(--serif)">Node ${b.textContent}</b><p style="margin:4px 0 0" class="mute">${D[b.dataset.s]}</p>`};sg.onclick=e=>{const b=e.target.closest('button');if(b)pick(b)};pick(sg.children[4]);
+ let p=0,cmp=false;const svg=$('#anChart');const N=[120,96,84],X=[['start','','','','end'],['00:00','06:00','12:00','18:00','24:00'],['Mon','','Thu','','Sun']];
+ const draw=()=>{if(!svg.isConnected)return;const base=series(N[p],20+p,1);lineChart(svg,base,{band:[-.9,.9],peak:true,ylab:'strain (illustrative)',xlab:X[p]});if(cmp){const prev=series(N[p],40+p,.8);const W=svg.clientWidth,H=svg.clientHeight,mn=Math.min(...base)-.2,mx=Math.max(...base)+.2;const d=prev.map((v,i)=>(i?'L':'M')+(36+i/(prev.length-1)*(W-44)).toFixed(1)+' '+(10+(1-(v-mn)/(mx-mn))*(H-32)).toFixed(1)).join('');svg.insertAdjacentHTML('beforeend',`<path d="${d}" fill="none" stroke="var(--moss)" stroke-width="1.4" stroke-dasharray="4 3"/>`)}
+  $('#anCap').textContent=`${['Session','Daily','Weekly'][p]} view · band = baseline range · circle = peak · ${cmp?'dashed = previous period · ':''}synthetic data`};
+ $('#per').onclick=e=>{const b=e.target.closest('button[data-p]');if(!b)return;p=+b.dataset.p;$$('#per .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};$('#cmp').onchange=e=>{cmp=e.target.checked;draw()};new ResizeObserver(draw).observe(svg);draw();
+ const epick=i=>{$$('#eco button').forEach((b,k)=>b.classList.toggle('on',k<=i));$('#ecoCap').innerHTML=`<span class="meta" style="display:block">${ECO[i][0]}</span>${ECO[i][1]}`};$('#eco').onclick=e=>{const b=e.target.closest('button');if(b)epick(+b.dataset.i)};epick(4);
+ const bsvg=$('#bpSvg');const NODES=[[120,110],[260,90],[400,120],[560,95],[690,140],[150,300],[420,290],[650,310]];const GW=[[180,200],[410,205],[640,215]];const R=250;
+ const bdraw=g=>{const [gx,gy]=GW[g];let n=0;let s=`<defs><pattern id="bpg" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="var(--grid)"/></pattern></defs><rect width="800" height="400" fill="url(#bpg)"/><path d="M40 40H760V360H40Z M40 200H300 M500 200H760 M300 40V140 M500 260V360" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+  GW.forEach(([x,y])=>s+=`<rect x="${x-10}" y="${y-10}" width="20" height="20" fill="none" stroke="var(--mute)" stroke-dasharray="3 3"/>`);
+  s+=`<circle cx="${gx}" cy="${gy}" r="${R}" fill="var(--moss)" fill-opacity=".07" stroke="var(--moss)" stroke-dasharray="6 6"/>`;
+  NODES.forEach(([x,y])=>{const ok=Math.hypot(x-gx,y-gy)<=R;if(ok)n++;s+=`<line x1="${gx}" y1="${gy}" x2="${x}" y2="${y}" stroke="${ok?'var(--moss)':'var(--acc)'}" stroke-width="2" ${ok?'':'stroke-dasharray="4 5"'}/>`});
+  NODES.forEach(([x,y])=>{const ok=Math.hypot(x-gx,y-gy)<=R;s+=`<circle cx="${x}" cy="${y}" r="11" fill="var(--bg)" stroke="${ok?'var(--ink)':'var(--acc)'}" stroke-width="3"/>`});
+  s+=`<rect x="${gx-16}" y="${gy-16}" width="32" height="32" rx="4" fill="var(--ink)"/>`;bsvg.innerHTML=s;
+  $('#gwCap').textContent=`${n} of ${NODES.length} nodes inside the illustrative range · dashed = needs a repeater or second gateway`};
+ $('#gwPick').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#gwPick .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));bdraw(+b.dataset.g)};bdraw(1)}
+function pgSHM(){const p=PROJ[0];
+ const hero=fig(`<div class="eco" id="eco">${ECO.map(([k],i)=>`<button data-i="${i}"><small>${String(i+1).padStart(2,'0')}</small><span>${k}</span></button>`).join('')}</div><div class="panel"><span class="tag">Design questions at this link</span><div id="ecoCap" style="font:400 clamp(22px,2.4vw,30px)/1.2 var(--serif)"></div></div>`,1,'The connected system, from physical asset to engineering action. Select a link to see the design questions it raised.','The work is about the relationships between devices, data, people and decisions, not any single screen.');
+ const ng=`<div class="ng"><div class="ng-g"><small>Gateway</small><b>G1</b><span>Uplink to the platform</span></div><div class="ng-nodes">${[['Node N01',['Strain','Strain','Temperature']],['Node N02',['Tilt','Acceleration']],['Node N03',['Crack','Strain']],['Third-party sensor',['Via integration']]].map(([n,s],k)=>`<div class="ng-n${k===3?' tp':''}"><b>${n}</b><div>${s.map(x=>`<span>${x}</span>`).join('')}</div></div>`).join('')}</div></div>`;
+ return casePage(0,hero,
+ S('02','The question',qblock(p.q,['A 0-to-1 platform had to bring field installation, device management, monitoring, analysis and reporting into one product, for work that spans site crews, devices and office-based engineers.','Structural decisions rest on evidence. If the chain from sensor to report is unclear or unreliable, the data stops being useful, however much of it there is.','Field teams who install and maintain devices, engineers who analyse readings and write reports, and asset owners who act on them. '+phx('Confirm roles'),'How the physical layout of a structure (zones, nodes, gateways) should map into software, and how to show whether a reading can be trusted, not only what it says.']))+
+ S('03','Understanding the system',`<div class="two"><p class="lede">Before any screen, the work was understanding the system: what is physically installed, what talks to what, and who needs which slice of it.</p><p>The platform spans monitoring, analysis, node registry and reporting. Each depends on a hierarchy that starts on site: a structure divided into zones, gateways that collect from nodes, and nodes that carry sensors.</p></div>`+
+  fig(ng,2,'Node and gateway relationships. Sensor types are illustrative.','Every screen has to know which link in this hierarchy it is talking about, and third-party sensors (proposed) must fit the same model.','wide')+
+  `<div class="two" style="margin-top:64px"><div><h3>Field conditions</h3><p class="mute" style="margin:8px 0 12px">Constraints framed from the domain. ${phx('Confirm and add field notes or photos')}</p>${ulist(['Intermittent connectivity on site','Limited power at remote nodes','Mounting points are hard to reach and access is time-boxed','Crews configure devices on site, often on a phone','Weather and environment affect readings and hardware','A setup mistake often only shows up later, in the data'])}</div><div><h3>One system, three views</h3><p class="mute" style="margin:8px 0 12px">The question each role brings. Framing, not interview quotes.</p>${[['Field team','Is this device installed, paired and sending?'],['Engineer','Can I trust this reading, and what changed since last week?'],['Asset owner','Does anything need action, and how sure are we?']].map(([r,q])=>`<div class="role"><span class="meta">${r}</span><p>${q}</p></div>`).join('')}</div></div>`)+
+ S('04','Exploring possibilities',`<p class="lede" style="max-width:60ch;margin-bottom:48px">The direction came from mapping, sketching and prototyping rather than starting from a dashboard. Artefacts go here in the order the thinking happened.</p><div class="seq">${slot('early module map: monitoring, analysis, node registry, reporting','What are the modules, and how does work hand over between them?',1)+slot('wireframes: zone creation and sensor mapping','How does the physical layout of a structure become a navigable structure in software?',2)+slot('prototype: device setup flow','Testing the setup sequence in a clickable prototype before engineering builds it.',3)+slot('pattern sheet: status indicators, review states, confirmation dialogs','One status language across devices, data and reports.',4)}</div><h3 style="margin:72px 0 20px">Tensions in this problem</h3>`+tensions([['Density','Legibility','Engineers want detail; field teams and owners need a quick read.'],['One status language','Many sources','Device, link, calibration and data quality all have “states”.'],['Speed on site','Complete data','A fast setup flow can skip context that analysis needs later.'],['Flexible integrations','One consistent model','Third-party sensors must not break the hierarchy.']]))+
+ S('05','Building the solution',
+  fig(`<div class="bp"><svg id="bpSvg" viewBox="0 0 800 400" role="img" aria-label="Floor-plan blueprint with nodes and a gateway range"></svg></div><div class="bpc"><div class="tabs" id="gwPick">${['A','B','C'].map((k,j)=>`<button class="tab" data-g="${j}" aria-pressed="${j===1}">Gateway at ${k}</button>`).join('')}</div><p class="meta" id="gwCap" aria-live="polite" style="margin:0"></p></div>`,3,'Gateway placement on a 2D blueprint. Move the gateway and see which nodes fall inside an illustrative range.','Placement decided on a drawing determines whether data arrives at all. '+phx('Replace with the real blueprint screen'))+
+  fig(shot('Monitoring dashboard',[['Project, asset and zone context',10,14],['Node and gateway status',74,24],['Trend and peak view',34,60],['Review and alert states',84,76]]),4,'Monitoring overview. Numbered pins mark what to call out once the screen is added; click to enlarge.','Monitoring is the module people return to daily; it has to answer “is anything wrong?” first.','wide')+
+  `<div class="two" style="margin-top:56px">`+fig(shmStatus(),5,'Sensor status and configuration states: reporting, weak link, calibration due, missing data.','Online is not the same as reliable. Absence shows as a state, not a blank chart.')+fig(shmAnalysis(),6,'Analysis workspace: switch time scales and compare with the previous period.','Session, daily and weekly views answer different questions; comparison keeps the baseline in view.')+`</div>`+
+  fig(shot('Report builder and calibration certificate'),7,'Reporting and certificates.','Evidence should travel with a conclusion: which sensors, which window, which calibration.','wide')+
+  `<h3 style="margin:64px 0 16px">Feature map</h3>`+ftable([['Field data collection and inspection workflows','Field','existing'],['Node, gateway and sensor registry','Devices','existing'],['Zone creation and sensor mapping','Setup','existing'],['Gateway placement on 2D blueprints','Setup','progress'],['ReX 200 grid scan workflows','Field','existing'],['Calibration and certificate generation','Reliability','proposed'],['Baseline configuration','Reliability','proposed'],['Sensor connectivity and reliability states','Reliability','progress'],['Analysis and reporting workflows','Analysis','existing'],['Fault-tree and lifecycle tracking','Analysis','proposed'],['Third-party sensor integration','Devices','proposed']]))+
+ S('06','How it works',`<h3 style="margin-bottom:16px">Field to decision</h3>`+flow([['Field conditions','Site, structure, access'],['Data collection','Devices installed and configured'],['Sensor connectivity','Node → gateway → platform'],['Monitoring','Status and live readings'],['Analysis','Trends, peaks, history'],['Reporting','Session, daily, weekly'],['Decisions','Inspect, repair, recalibrate, wait']])+
+  `<h3 style="margin:64px 0 16px">A sensor’s lifecycle</h3>`+flow([['Registered'],['Paired to node'],['Calibrated','with certificate'],['Baseline set'],['Monitoring']],{loop:'If readings are flagged: investigate → recalibrate or replace → back to Calibrated. Illustrative state model; confirm against the product.'})+
+  `<div class="two" style="margin-top:64px"><div><h3>Information architecture</h3><p class="mute" style="margin-top:8px">The physical hierarchy becomes the navigation, so people find things the way they installed them.</p></div><ul class="iatree">${['Project','Asset','Zone','Gateway','Node','Sensor','Reading'].map((t,k)=>`<li style="margin-left:${k*16}px">${t}</li>`).join('')}</ul></div>`)+
+ S('07','Outcomes and learnings',`<div class="outc">${orow('Designed',`${chip('existing','Designed')} Information architecture, workflows and UI across monitoring, analysis, node registry and reporting; reusable patterns for tables, forms, configuration flows, status indicators and review states; implementation-ready screens and prototypes with engineering.`)}${orow('Proposed',`${chip('proposed')} Calibration and certificate workflows, data-quality states, fault-tree and lifecycle tracking, evidence traceability, third-party sensor integration.`)}${orow('What changed',phx('Add what changed as a result, in your words. No metrics unless verified.'))}${orow('What I learned',phx('Add your learnings'))}${orow('Still unresolved','How to communicate data confidence without overwhelming people. How evidence should travel from a raw reading into a signed report.')}${orow('Next','Test the status language with field teams and engineers. '+phx('Add'))}</div>`)+
+ S('08',"What's next",`<p class="bigq">If sensors are the system’s eyes, how should the product admit what it can’t see?</p>`))}
+
+/* ---------- 02 · CONCRETE ---------- */
+const CMG=v=>{const g=12+v*228;return[g,g,g-6]};
+const CMT=v=>v<.12?[214,96,112]:v>.6?[233,223,198]:[26,32,30];
+function viewerHTML(){return `<div class="viewer"><div class="stagec"><canvas id="tv"></canvas></div><div class="ctrl">
+ <div><label>View plane</label><div class="tabs" id="tPlane">${[['side','Side (XZ)'],['top','Plan (XY)'],['front','End (YZ)']].map(([k,t],i)=>`<button class="tab" data-p="${k}" aria-pressed="${i===0}">${t}</button>`).join('')}</div></div>
+ <div><label for="tDepth">Section position <span id="tDv">0.50</span></label><input type="range" id="tDepth" min="0.02" max="0.98" step="0.01" value="0.5"></div>
+ <label class="tog" style="font:inherit;color:inherit"><input type="checkbox" id="tAnn" checked> Annotation overlay</label>
+ <div><label>Relative reflection (illustrative)</label><div class="cbar"></div><div class="cbl"><span>low</span><span>high</span></div></div>
+ <p style="font-size:13px;color:#9b978d;margin:0">Synthetic volume generated in your browser. Not inspection data.</p></div></div>`}
+function initTomo(){const cv=$('#tv');let pl='side',pos=.5,ann=true;const draw=()=>renderSlice(cv,pl,pos,ann);
+ $('#tPlane').onclick=e=>{const b=e.target.closest('button');if(!b)return;pl=b.dataset.p;$$('#tPlane .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));draw()};
+ $('#tDepth').oninput=e=>{pos=+e.target.value;$('#tDv').textContent=pos.toFixed(2);draw()};$('#tAnn').onchange=e=>{ann=e.target.checked;draw()};new ResizeObserver(draw).observe(cv);
+ [['enc0',cmap],['enc1',CMG],['enc2',CMT]].forEach(([id,cm])=>{const c=document.getElementById(id);new ResizeObserver(()=>renderSlice(c,'side',.5,false,cm)).observe(c)});
+ [['xs0','side',.5],['xs1','top',.5],['xs2','front',.32]].forEach(([id,pl2,ps])=>{const c=document.getElementById(id);new ResizeObserver(()=>renderSlice(c,pl2,ps,false)).observe(c)});
+ const layers=$$('#stk canvas');layers.forEach((c,k)=>{new ResizeObserver(()=>renderSlice(c,'top',.1+k*.15,false)).observe(c)});
+ const sel=k=>{layers.forEach((c,j)=>c.classList.toggle('on',j===k));$('#stkv').textContent=`Layer ${k+1} · depth ${(0.1+k*.15).toFixed(2)}`};$('#stkr').oninput=e=>sel(+e.target.value);sel(2)}
+function pgTomo(){const p=PROJ[1];
+ const T=(id,disp,t,inner)=>`<section class="cs" id="cs${id}"><div class="wrap"><div class="cs-h"><span class="cs-n">${disp}</span><h2>${t}</h2></div>${inner}</div></section>`;
+ const dirs=[['01','Moving beyond isolated slices','Explore how multiple cross-sections could be understood together through a 3D representation.',['Rotatable specimen views','Different viewing perspectives','Spatial context across sections','A relationship between the full volume and individual slices'],fig(`<div class="stack3" id="stk">${Array.from({length:6},(_,k)=>`<canvas style="top:${-6+k*13}%"></canvas>`).join('')}<span class="lbl">Layered plan sections<br>synthetic</span></div><div class="stkc"><label class="meta" for="stkr">Select layer</label><input id="stkr" type="range" min="0" max="5" value="2"><span class="meta" id="stkv"></span></div>`,'3.1','Slices understood together: plan sections stacked by depth.','Portfolio illustration on a synthetic block, not Tomographer output.')],
+  ['02','Exploring visual encodings','Investigate how internal variations could be represented through different visual treatments.',['Colour-coded scalar fields','Heatmap-style representations','Opacity and transparency','Layered visualisation','Legends and contextual information'],fig(`<div class="trio"><div><canvas id="enc0"></canvas><span>Sequential</span></div><div><canvas id="enc1"></canvas><span>Greyscale</span></div><div><canvas id="enc2"></canvas><span>Two thresholds</span></div></div>`,'3.2','The same section, three encodings.','Each treatment makes different features look important. Synthetic illustration.')],
+  ['03','Making the data interactive','Explore how the team could investigate different regions rather than relying on static outputs.',['Zoom and spatial navigation','Section-plane movement','Cross-sectional inspection','Region selection','Annotations and points of interest'],fig(`<div class="trio"><div><canvas id="xs0"></canvas><span>Side · XZ</span></div><div><canvas id="xs1"></canvas><span>Plan · XY</span></div><div><canvas id="xs2"></canvas><span>End · YZ</span></div></div>`,'3.3','Orthogonal sections through one block. Try the full section viewer at the top of the page.','Moving the plane yourself is what turns an output into an investigation.')],
+  ['04','Exploring simulation','The project also considered a simulator direction, creating an opportunity to explore inspection scenarios and the relationship between measurement configurations and visual outputs.',['Experiment with visualisation approaches','Keep illustrative scenarios clearly separate from actual field measurements'],`<div class="sk" style="transform:none"><span>[Insert simulator exploration]</span></div>`]];
+ const core=[['3D specimen view','A spatial representation of the concrete specimen, allowing the team to examine it from different perspectives.',40,42],['Cross-sectional exploration','Section-based views that help users examine different planes within the specimen and understand their relationship to the full volume.',22,78],['Visualisation controls','Controls for changing how the data is displayed, including relevant visualisation modes and display parameters.',88,24],['Data exploration','A contextual environment for examining the available information associated with the selected specimen or visualisation.',88,62],['Simulation environment','An exploration area for examining simulated inspection scenarios, where supported by the implemented tool.',62,88]];
+ const wf=[['Input','Bring the relevant specimen information and available inspection data into the workspace.'],['Processing and reconstruction','Prepare or obtain the data representation required for visualisation.'],['Spatial representation','Translate the available data into an interactive visual representation of the specimen.'],['Exploration','Navigate the representation, inspect cross-sections and examine relevant regions.'],['Interpretation and experimentation','Investigate the data, compare representations and explore improvements to the workflow.']];
+ const arch=`<div class="arch"><div class="ab">Data input<small>specimen information, inspection data</small></div><span class="ar2" aria-hidden="true">→</span><div class="ab q">Processing / reconstruction<small>${phx('Confirm: inside Tomographer, or upstream?')}</small></div><span class="ar2" aria-hidden="true">→</span><div class="tg"><span class="tgl">Tomographer</span><div class="ab">Visualisation layer</div><div class="tgr"><div class="ab dk2">3D viewport</div><span class="ar2" aria-hidden="true">⇄</span><div class="ab">Interaction controls</div></div><div class="ab">Output / export<small>${phx('Confirm if implemented')}</small></div></div></div>`;
+ const learn=[['Understanding the data comes before designing the interface.','Scientific visualisation requires understanding what the underlying information represents before deciding how to display it.'],['A 3D view needs more than depth.','The real value comes from the ability to move between the full specimen and its internal sections while retaining spatial context.'],['Internal tools can be product experiences too.','Even when an interface is not intended for external customers, it needs clear information architecture, understandable interactions and workflows that support the people using it.'],['Visualisation is part of the investigation.','How data is represented can influence what people notice, compare and investigate. It is therefore an important part of the technical workflow, not simply a presentation layer.']];
+ const next=[['Connect actual inspection datasets','Integrate verified datasets and document their input formats and metadata.'],['Strengthen reconstruction integration','Establish a clear connection between the reconstruction pipeline and the visualisation environment.'],['Expand spatial exploration','Improve section navigation, volume rendering, region selection and comparison.'],['Improve technical traceability','Make it easier to understand the source data, reconstruction method, units and limitations behind each visual representation.'],['Validate with the engineering team','Use actual technical workflows and expert feedback to assess whether the tool supports internal investigation effectively.']];
+ return casePage(1,fig(viewerHTML(),1,'A section viewer built for this portfolio on a synthetic concrete block. Change the plane and drag the section through it.','It shows the kind of interaction Tomographer explores; it is not Tomographer’s output or real inspection data.'),
+ T('02','01','The internal need',`<p class="bigq">How do we make complex inspection data easier to explore within the team?</p><div class="two"><div><p>Nirixense works across non-destructive testing and structural health monitoring, where understanding the condition of a structure often involves interpreting data that cannot be observed directly.</p><p>Ultrasonic tomography introduces another layer of complexity. Measurements and reconstructed representations can contain valuable spatial information, but exploring that information through isolated values or conventional 2D views can make it difficult to understand the overall structure.</p><p>The team needed a way to investigate these representations more intuitively. Rather than approaching this as a customer-facing inspection product, the opportunity was to build an internal environment that could support technical exploration, visualisation experiments and a better understanding of the data itself.</p></div><div><h3>The challenge</h3>${ulist(['Understand how ultrasonic measurements relate to the internal structure of concrete.','Explore how reconstructed information can be represented spatially.','Move between an overall 3D representation and individual cross-sections.','Experiment with different visualisation approaches.','Create a flexible environment for investigating tomography workflows.'])}</div></div><div class="dq"><span class="meta">The design question</span><p>How might we build an internal tool that makes ultrasonic tomography data easier to visualise, navigate and experiment with?</p></div>`)+
+ T('03','02','Understanding the technology',`<p class="lede" style="max-width:60ch">Before designing the viewer, I needed to understand what it was actually showing. The first step was understanding the relationship between ultrasonic measurements, reconstruction and the visual representation of a concrete specimen.</p><div class="two" style="margin-top:40px"><div><h3>Understanding ultrasonic tomography</h3><p style="margin-top:12px">Ultrasonic tomography uses ultrasonic wave measurements to investigate the interior of a material. Depending on the acquisition technique, measurements such as signal characteristics and time of flight can be processed to reconstruct information about the material’s internal structure.</p><p>For concrete, this can help investigate internal variations and potential discontinuities.</p></div><div></div></div>`+
+  fig(flow([['Excitation and acquisition','Ultrasonic signals are introduced into the material and received through an appropriate measurement arrangement.'],['Measurement data','The system records relevant signal information and measurements.'],['Reconstruction','Measurements are processed to estimate the internal distribution of relevant material properties.'],['Visualisation','2D sections, spatial maps or volumetric visualisations.'],['Exploration','Examined from different spatial perspectives.']]),2,'From measurement to visualisation, simplified.','This is a general ultrasonic tomography workflow, not a description of Nirixense’s proprietary acquisition or reconstruction implementation.','wide')+
+  `<h3 style="margin:64px 0 16px">The visualisation challenge</h3><div class="tri">${[['Spatial complexity','Individual slices can show local information, but understanding how features relate across an entire volume requires spatial context.'],['Data interpretation','A visualisation needs to communicate what its colours, values and regions represent. A visually compelling image is not necessarily an interpretable one.'],['Reconstruction limitations','The resulting representation depends on the acquisition setup, material properties and reconstruction method. Visualisation should not imply more certainty than the underlying data supports.']].map(([a,b])=>`<div><b>${a}</b><p>${b}</p></div>`).join('')}</div><div class="dq"><span class="meta">The takeaway</span><p>The problem was not simply to render a 3D object. It was to build a visual environment that preserved the relationship between the data, its spatial representation and the way the team explored it.</p></div>`)+
+ T('04','03','Exploring the possibilities',`<p class="bigq" style="font-size:clamp(30px,4vw,54px)">Exploring different ways to make the invisible visible.</p><p class="lede" style="max-width:60ch;margin-bottom:48px">I approached Tomographer as an opportunity to experiment with how technical data could be represented and navigated.</p><div class="seq">${dirs.map(([n,t,d,l,v])=>`<div class="seq-row xrow"><div>${v}</div><div><span class="meta">Direction ${n}</span><h3 style="margin:6px 0 10px">${t}</h3><p>${d}</p>${ulist(l)}</div></div>`).join('')}</div>`)+
+ T('05','04','Building Tomographer',`<div class="two"><p class="lede">An internal workspace for exploring ultrasonic tomography in 3D. Tomographer brought the exploration into a dedicated visualisation environment.</p><div><p>The focus was on creating an interactive space where the team could examine a specimen, navigate its internal representation and investigate different ways of viewing tomography data.</p><p>The interface was organised around a central 3D viewing area, supported by controls and contextual information. The key design consideration was to keep the specimen and its spatial context visible while users explored different representations.</p></div></div>`+
+  fig(`<div class="shotwrap"><button class="frame" data-lb aria-label="Enlarge: Tomographer workspace"><span class="fbar"><i></i><i></i><i></i><em>Tomographer workspace</em></span><span class="fin">[Insert screenshot: Tomographer workspace]</span>${core.map((c,i)=>`<span class="pinn" style="left:${c[2]}%;top:${c[3]}%">${i+1}</span>`).join('')}</button><ol class="anno core">${core.map(c=>`<li><span><b>${c[0]}</b><br><span class="mute">${c[1]}</span></span></li>`).join('')}</ol></div>`,4,'The workspace and its five core areas. Click the frame to enlarge.','Pin positions are indicative until the real screenshot is added.','wide')+
+  `<div class="dq"><span class="meta">Interface design principle</span><p>Keep the data, the specimen and the spatial context connected.</p><p class="mute" style="font:16px/1.6 var(--sans);max-width:60ch;margin-top:12px">The user should be able to understand where a selected section or region belongs within the overall specimen, rather than treating every visualisation as an isolated output.</p></div>`)+
+ T('06','05','The technical workflow',`<p class="lede" style="max-width:60ch;margin-bottom:32px">Connecting inspection information to an interactive visual experience. Tomographer can be understood through the relationship between its input data, processing and visualisation layers.</p>`+flow(wf)+`<p class="meta" style="margin-top:14px">The actual reconstruction method and processing pipeline are documented separately from the interface unless they are implemented within Tomographer. ${phx('Confirm')}</p><p class="loopnote" style="font-size:14px;margin-top:24px">Overall: Inspection data → Data preparation → Reconstruction output → 3D visualisation → Spatial exploration → Technical investigation</p>`+
+  fig(arch,5,'The system behind the interface. The dashed boundary marks what lives inside Tomographer.','Whether reconstruction happens inside the tool or upstream is marked to confirm, so the diagram does not imply the viewer reconstructs data it only consumes.','wide'))+
+ T('07','06','Outcomes and learnings',`<p class="lede" style="max-width:62ch;margin-bottom:32px">Tomographer brought product design into a technical problem that sits between non-destructive testing, data representation and scientific visualisation.</p><h3 style="margin-bottom:12px">What the tool enabled</h3><ul class="items">${['Exploring a specimen in a 3D environment','Navigating between spatial views','Examining different cross-sections','Experimenting with visual representations','Exploring simulated scenarios, if implemented','Providing an internal environment for technical investigation'].map(t=>`<li><span>${t}</span>${chip('placeholder','Confirm against build')}</li>`).join('')}</ul>
+ <h3 style="margin:64px 0 16px">What I learned</h3><div class="learn">${learn.map(([a,b])=>`<div><p class="lh">${a}</p><p class="mute">${b}</p></div>`).join('')}</div>
+ <div class="two" style="margin-top:64px"><div><h3>Limitations and validation</h3><p style="margin-top:12px">The tool’s visualisation capabilities should be distinguished from the accuracy of the underlying measurements and reconstruction.</p></div><div><span class="meta">Further validation can examine whether</span>${ulist(['the visual output accurately represents its source data','the section views preserve spatial relationships','the visual encodings are useful to the engineering team','the tool handles larger datasets effectively','the simulation reflects the intended technical workflow'])}</div></div>`)+
+ T('08','07','Where it goes next',`<p class="lede" style="max-width:60ch;margin-bottom:32px">From an internal exploration tool to a more connected visualisation workflow.</p><ol class="nextl">${next.map(([a,b],i)=>`<li><small>${String(i+1).padStart(2,'0')}</small><b>${a}</b><span>${b}</span></li>`).join('')}</ol><div class="dq" style="margin-top:72px"><span class="meta">The question I’m still exploring</span><p>How can we make complex engineering data easier to understand without losing the technical detail that makes it meaningful?</p><p class="mute" style="font:16px/1.6 var(--sans);max-width:60ch;margin-top:12px">Tomographer was an exploration of that question: using product thinking and visualisation to make a technical system more accessible to the people working with it.</p></div>`))}
+
+/* ---------- 03 · WHAT TO FIX ---------- */
+const ASSETS=[{id:'A1',n:'Bridge A · Span 2',g:'Bridge A',l:4,c:4,m:'Strain and vibration nodes on span',x:12,y:58},{id:'A2',n:'Bridge A · Pier P1',g:'Bridge A',l:2,c:5,m:'Tilt sensor; periodic NDT',x:22,y:36},{id:'A3',n:'Bridge A · Bearings',g:'Bridge A',l:3,c:3,m:'Displacement sensors',x:32,y:64},{id:'B1',n:'Bridge B · Deck',g:'Bridge B',l:2,c:2,m:'Visual inspection only',x:52,y:34},{id:'B2',n:'Bridge B · Expansion joint',g:'Bridge B',l:4,c:2,m:'Crack gauge',x:62,y:62},{id:'C1',n:'Tunnel C · Lining segment',g:'Tunnel C',l:1,c:4,m:'Ultrasonic scans, annual',x:86,y:46}];
+const tier=a=>{const s=a.l*a.c;return s>=15?['Act','var(--acc)']:s>=8?['Plan','light-dark(#a67c0f,#e0c26a)']:['Monitor','var(--moss)']};
+const mapHTML=(id,interactive)=>`<div class="amap" id="${id}"><svg viewBox="0 0 240 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 72 C40 66 60 30 110 44 S180 82 240 46" stroke="var(--line)" stroke-width="14" fill="none" vector-effect="non-scaling-stroke"/><path d="M0 72 C40 66 60 30 110 44 S180 82 240 46" stroke="var(--card)" stroke-width="2" stroke-dasharray="6 6" fill="none" vector-effect="non-scaling-stroke"/></svg>${ASSETS.map(a=>`<${interactive?'button':'span'} class="amk" data-id="${a.id}" style="left:${a.x}%;top:${a.y}%;background:${tier(a)[1]};display:grid;place-items:center" ${interactive?`aria-label="${a.n}"`:''}>${a.id}</${interactive?'button':'span'}>`).join('')}</div>`;
+const mxHTML=interactive=>{let cells='';for(let r=5;r>=1;r--){cells+=`<div class="ax">${r}</div>`;for(let c=1;c<=5;c++){const s=r*c;const bg=s>=15?'color-mix(in srgb,var(--acc) 40%,var(--bg))':s>=8?'color-mix(in srgb,var(--acc) 16%,var(--bg))':'var(--paper)';cells+=`<div class="c" style="background:${bg}">${ASSETS.filter(a=>a.l===r&&a.c===c).map(a=>interactive?`<button class="dot" data-id="${a.id}" aria-label="${a.n}">${a.id}</button>`:`<span class="dot" style="display:grid;place-items:center">${a.id}</span>`).join('')}</div>`}}return cells+'<div></div>'+[1,2,3,4,5].map(c=>`<div class="ax">${c}</div>`).join('')};
+const REPS={matrix:['Risk matrix','Shows two dimensions at once and invites discussion about boundary cases; hides location and cost.'],rank:['Ranked list','Fastest to act on; collapses nuance into one order, so the score has to be explainable.'],map:['Map','Builds context and reveals clusters (one access closure, several repairs); weak for comparing severity.']};
+function initROI(){
+ const hpick=id=>{const a=ASSETS.find(x=>x.id===id);const [t,col]=tier(a);$$('#heroMap .amk').forEach(b=>b.classList.toggle('on',b.dataset.id===id));$('#amCap').innerHTML=`<b style="font:400 24px var(--serif)">${a.n}</b> <span class="meta">· ${a.m} · </span><b style="color:${col}">● ${t}</b>`};
+ $('#heroMap').onclick=e=>{const b=e.target.closest('.amk');if(b)hpick(b.dataset.id)};hpick('A1');
+ const rep=k=>{$$('#repT .tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===k));const sorted=[...ASSETS].sort((a,b)=>b.l*b.c-a.l*a.c);
+  $('#repV').innerHTML=(k==='matrix'?`<div class="matrix" style="max-width:520px">${mxHTML(false)}</div>`:k==='rank'?`<ol class="rank">${sorted.map((a,i)=>`<li><b>${i+1}</b><span>${a.n}</span><span class="meta" style="color:${tier(a)[1]}">● ${tier(a)[0]}</span></li>`).join('')}</ol>`:mapHTML('repMap',false))+`<p style="margin-top:14px"><b>${REPS[k][0]}.</b> <span class="mute">${REPS[k][1]}</span></p>`};
+ $('#repT').onclick=e=>{const b=e.target.closest('button');if(b)rep(b.dataset.r)};rep('matrix');
+ const pick=id=>{const a=ASSETS.find(x=>x.id===id);const [t,col]=tier(a);$$('#mx .dot').forEach(d=>d.classList.toggle('on',d.dataset.id===id));$$('#tree button').forEach(d=>d.classList.toggle('on',d.dataset.id===id));
+  $('#aCap').innerHTML=`<span class="tag">Selected asset</span><h4 style="font:400 26px/1.1 var(--serif);margin:0 0 10px">${a.n}</h4><dl class="facts"><div><dt>Monitoring</dt><dd>${a.m}</dd></div><div><dt>Position</dt><dd>Likelihood ${a.l} × consequence ${a.c}</dd></div><div><dt>Attention</dt><dd><b style="color:${col}">● ${t}</b></dd></div></dl><p class="meta" style="margin:10px 0 0">Illustrative rule: score ≥15 act, 8–14 plan, else monitor.</p>`;
+  const SC=[['Act now',[5,1,3]],['Defer one cycle',[2,4,1]],['Monitor closely',[3,2,5]]];
+  $('#scen').innerHTML=SC.map(([n,v])=>`<div class="panel"><h4>${n}</h4>${['Upfront effort','Risk carried forward','Information gained'].map((k,i)=>`<div class="lvl"><span>${k}</span><span class="bar"><i style="width:${v[i]*20}%;${i===1?'background:var(--acc)':''}"></i></span></div>`).join('')}<p class="meta" style="margin:8px 0 0">${a.n} · qualitative, illustrative</p></div>`).join('')};
+ $('#mx').onclick=e=>{const b=e.target.closest('.dot');if(b)pick(b.dataset.id)};$('#tree').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.id)};pick('A1')}
+function pgROI(){const p=PROJ[2];
+ const hero=fig(mapHTML('heroMap',true)+`<p id="amCap" aria-live="polite" style="margin:12px 0 0"></p>`,1,'Asset overview: a hypothetical corridor of bridges and a tunnel, coloured by attention tier. Select an asset.','Starting from where things are keeps a portfolio-level decision grounded in real structures.');
+ return casePage(2,hero,
+ S('02','The question',qblock(p.q,['Monitoring and inspection produce information about condition, but maintenance planning is a question of priority, timing and money.','Budgets are finite and structures are many; the order in which things are fixed matters.','Asset owners and maintenance planners deciding where to spend, and the engineers who advise them. '+phx('Confirm'),'Condition, risk and cost are usually expressed in different units, by different people, in different documents.']))+
+ S('03','Understanding the system',`<p class="lede" style="max-width:62ch;margin-bottom:40px">A maintenance decision sits where several kinds of information meet. Mapping that meeting point came before any interface.</p>`+
+  fig(`<div class="conv"><div class="col">${['Inspection records','Monitoring data','Asset registry','Maintenance history','Cost information'].map(t=>`<div>${t}</div>`).join('')}</div><span class="ar2" aria-hidden="true">→</span><div class="col mid">${['Condition','Risk','Cost of acting vs waiting'].map(t=>`<div>${t}</div>`).join('')}</div><span class="ar2" aria-hidden="true">→</span><div class="col end"><div>Priority and timing</div></div></div>`,2,'Information that has to meet for a maintenance decision. Sources are typical. '+phx('Confirm which were available'),'If any stream is missing or stale, the priority it produces is weaker than it looks.','wide')+
+  `<div class="two" style="margin-top:64px"><div><h3>Assumptions to test</h3>${ulist(['A shared risk view helps people agree on what to look at first','Visible assumptions build more trust than a single score','Owners think in portfolios; engineers think in members','Comparing scenarios is more useful than one recommendation'])}</div><div><h3>Where today’s approach falls short</h3><p class="mute" style="margin:8px 0 12px">${phx('Add observed limitations of existing tools or reports')}</p>${ulist(['Condition reports rarely state cost of delay','Risk scoring is often hidden in spreadsheets','Monitoring data and maintenance plans live apart'])}</div></div>`)+
+ S('04','Exploring possibilities',`<p class="lede" style="max-width:60ch;margin-bottom:24px">Same hypothetical assets, three representations. Each makes a different decision easy.</p><div class="tabs" id="repT">${Object.entries(REPS).map(([k,v])=>`<button class="tab" data-r="${k}">${v[0]}</button>`).join('')}</div><div id="repV" style="margin-top:20px;min-height:320px"></div><div class="seq" style="margin-top:64px">${slot('early risk-representation sketches','Which view should someone see first: the map, the matrix or the list?',1)+slot('ROI concept wireframes','How do you show a prediction without hiding its assumptions?',2)}</div>`)+
+ S('05','Building the solution',`<p class="meta" style="margin-bottom:16px">Hypothetical portfolio · select an asset in the tree or the matrix</p><div class="dgrid" style="grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,4fr)"><div class="panel"><span class="tag">Asset hierarchy</span><ul class="tree" id="tree">${['Bridge A','Bridge B','Tunnel C'].map(g=>`<li><span class="meta">${g}</span><ul>${ASSETS.filter(a=>a.g===g).map(a=>`<li><button data-id="${a.id}">${a.n.split(' · ')[1]}</button></li>`).join('')}</ul></li>`).join('')}</ul></div><div><div class="matrix" id="mx">${mxHTML(true)}</div><p class="meta" style="margin-top:6px">Likelihood (↑) × consequence (→)</p></div><div class="panel" id="aCap" aria-live="polite"></div></div>`+
+  `<p class="mute" style="margin-top:12px;font-size:14.5px"><b style="color:var(--ink)">Fig. 3</b> Asset hierarchy, risk prioritisation matrix and asset detail, linked. Positions are hypothetical.</p>`+
+  `<h3 style="margin:64px 0 8px">Act now, defer, or watch closely?</h3><p class="mute" style="margin-bottom:20px">Qualitative shapes only. They show how a comparison could read, not predicted costs or savings.</p><div class="scen" id="scen"></div>`+
+  `<div class="two" style="margin-top:64px">`+fig(`<div class="scroll"><table class="evtbl"><thead><tr><th>Model input</th><th>Source</th><th>Shown to user</th></tr></thead><tbody>${[['Intervention cost','Estimates'],['Consequence of failure or closure','Engineering judgement'],['Likelihood of deterioration','Condition + monitoring'],['Monitoring and inspection cost','Operations'],['Planning horizon, discounting','Finance']].map(([a,b])=>`<tr><td>${a}</td><td class="mute">${b}</td><td>Editable, with source</td></tr>`).join('')}</tbody></table></div>`,4,'ROI concept: an assumptions panel instead of a single number. '+phx('No model output is shown or claimed'),'People trust a prediction more when they can see and change what went into it.')+fig(shot('Asset dashboard',[['Portfolio overview',20,20],['Risk distribution',70,30],['Intervention plan',45,75]]),5,'Annotated dashboard. '+phx('Add the real screen, if one exists'),'')+`</div>`+
+  `<h3 style="margin:64px 0 16px">Current vs proposed</h3>`+ftable([['Asset hierarchy and spatial visualisation','Asset view','exploration'],['Condition linked to monitoring data','Condition','proposed'],['Risk representation','Risk','exploration'],['Maintenance prioritisation','Planning','proposed'],['Scenario comparison','Planning','proposed'],['ROI prediction','Finance','proposed']],'Current functionality: '+phx('Add which of these exist in a product today')))+
+ S('06','How it works',`<h3 style="margin-bottom:16px">Decision flow</h3>`+flow([['Asset information','registry, history'],['Condition understanding','inspection + monitoring'],['Risk assessment','likelihood × consequence'],['Prioritisation','across the portfolio'],['Intervention planning','scenarios, timing, cost']])+`<h3 style="margin:64px 0 16px">An illustrative prioritisation rule</h3><div class="flow"><div class="fn"><small>score ≥ 15</small><b>Act</b><span>plan intervention now</span></div><span class="fa">·</span><div class="fn"><small>score 8–14</small><b>Plan</b><span>schedule within the cycle</span></div><span class="fa">·</span><div class="fn"><small>score &lt; 8</small><b>Monitor</b><span>keep watching, review thresholds</span></div></div><p class="loopnote">↺ New monitoring data moves assets between tiers. Rule is illustrative, not a standard.</p>`)+
+ S('07','Outcomes and learnings',`<div class="outc">${orow('Explored',`${chip('exploration')} Asset hierarchy, spatial views and risk representations.`)}${orow('Proposed',`${chip('proposed')} Prioritisation, scenario comparison and an ROI model with visible assumptions. Nothing here claims validated prediction accuracy, savings or operational outcomes.`)}${orow('What changed',phx('Add'))}${orow('What I learned',phx('Add your learnings'))}${orow('Still unresolved','How to show uncertainty in a financial projection without making it unusable. Who owns the assumptions.')}${orow('Next','Test the three representations with planners and engineers on a real portfolio. '+phx('Add'))}</div>`)+
+ S('08',"What's next",`<p class="bigq">What would it take for an engineer to trust a number that predicts the future?</p>`))}
+
+/* ---------- 04 · SYNTHETIC DATA ---------- */
+function edge(kind,seed){const r=rng(seed);return Array.from({length:48},(_,i)=>{let v=Math.sin(i/6)*.6+(r()-.5)*.3;if(kind==='drift')v+=i*.035;if(kind==='spike'&&i===30)v+=2.6;if(kind==='flat'&&i>24)v=.42;if(kind==='gap'&&i>17&&i<29)v=NaN;if(kind==='noise')v+=(r()-.5)*1.6;return v})}
+const EDGES=[['normal','Normal','The baseline every other case is compared against.'],['drift','Drift','A slow change that never trips a threshold.'],['spike','Spike','One extreme value: real event or glitch?'],['flat','Flatline','A stuck sensor that still “reports”.'],['gap','Dropout','Missing data, which should not look like calm.'],['noise','High noise','The signal is there, but hard to see.']];
+function initSyn(){
+ const hs=$('#synHero');const r=rng(21);const pts=Array.from({length:420},(_,i)=>{const c=i%3;const cx=[.28,.62,.48][c],cy=[.55,.38,.72][c];const g=()=>(r()+r()+r()-1.5)/1.5;return [cx+g()*.17,cy+g()*.15,0]});for(let k=0;k<9;k++)pts.push([.05+r()*.9,.08+r()*.84,1]);
+ const hd=()=>{if(!hs.isConnected)return;const W=hs.clientWidth,H=hs.clientHeight;if(!W)return;hs.innerHTML=pts.map(([x,y,a])=>`<circle cx="${(x*W).toFixed(1)}" cy="${(y*H).toFixed(1)}" r="${a?6:2.4}" fill="${a?'var(--acc)':'var(--ink)'}" opacity="${a?1:.42}"/>`).join('')};new ResizeObserver(hd).observe(hs);hd();
+ EDGES.forEach(([k],i)=>lineChart(document.getElementById('ed-'+k),edge(k,30+i),{small:true,flags:k==='spike'?[30]:[]}));
+ let st={noise:1,an:3,seed:7,variant:'B',truth:false};
+ const gen=()=>{const rr=rng(st.seed);return Array.from({length:6},(_,s)=>({id:'S'+(s+1),d:Array.from({length:48},(_,i)=>Math.sin(i/6+s)*.6+(rr()-.5)*.5*st.noise),flags:[]}))};
+ const inject=data=>{const rr=rng(st.seed*3+st.an);const truth=[];for(let k=0;k<st.an;k++){const s=Math.floor(rr()*6),i=8+Math.floor(rr()*36);data[s].d[i]+=2.2+rr();truth.push(s+':'+i)}
+  data.forEach(x=>{const m=x.d.reduce((a,b)=>a+b)/x.d.length,sd=Math.sqrt(x.d.reduce((a,b)=>a+(b-m)**2,0)/x.d.length);x.d.forEach((v,i)=>{if((v-m)/sd>2.4)x.flags.push(i)})});return truth};
+ const paint=()=>{const data=gen();const truth=inject(data);$('#sd').textContent=st.seed;const T=new Set(truth);
+  if(st.variant==='A'){const cols=[0,8,16,24,32,40,47];$('#svw').innerHTML=`<div class="scroll"><table class="rawtbl"><tr><th>Sensor</th>${cols.map(c=>`<th>t${c}</th>`).join('')}<th>max</th></tr>${data.map((x,s)=>`<tr><td>${x.id}</td>${cols.map(c=>`<td style="${st.truth&&T.has(s+':'+c)?'color:var(--acc)':''}">${x.d[c].toFixed(2)}</td>`).join('')}<td>${Math.max(...x.d).toFixed(2)}</td></tr>`).join('')}</table></div><p class="meta">Variant A: sampled raw values, the way many exports look.</p>`}
+  else{$('#svw').innerHTML=`<div class="sm">${data.map((x,s)=>`<div class="cell"><header><span>${x.id}</span><span style="color:${x.flags.length?'var(--acc)':'inherit'}">${x.flags.length?x.flags.length+' flagged':'normal'}</span></header><div class="fig"><svg data-s="${s}"></svg></div></div>`).join('')}</div><p class="meta">Variant B: every channel visible, statistical outliers flagged (z &gt; 2.4).${st.truth?' Green rings mark injected truth.':''}</p>`;
+   $$('#svw svg').forEach(svg=>{const s=+svg.dataset.s;lineChart(svg,data[s].d,{small:true,flags:data[s].flags});const tr=truth.filter(t=>+t.split(':')[0]===s).map(t=>+t.split(':')[1]);
+    if(st.truth&&tr.length){const W=svg.clientWidth,H=svg.clientHeight,d=data[s].d,mn=Math.min(...d)-.2,mx=Math.max(...d)+.2;svg.insertAdjacentHTML('beforeend',tr.map(i=>`<circle cx="${4+i/47*(W-12)}" cy="${10+(1-(d[i]-mn)/(mx-mn))*(H-14)}" r="7" fill="none" stroke="var(--moss)" stroke-width="2"/>`).join(''))}})}};
+ $('#sv').onclick=e=>{const b=e.target.closest('button');if(!b)return;st.variant=b.dataset.v;$$('#sv .tab').forEach(x=>x.setAttribute('aria-pressed',x===b));paint()};
+ $('#sn').onchange=e=>{st.noise=+e.target.value;paint()};$('#sa').oninput=e=>{st.an=+e.target.value;$('#sav').textContent=st.an;paint()};$('#sr').onclick=()=>{st.seed=Math.floor(Math.random()*9000)+100;paint()};$('#st').onchange=e=>{st.truth=e.target.checked;paint()};paint()}
+function pgSyn(){const p=PROJ[3];
+ const hero=fig(`<div class="fig" style="min-height:clamp(280px,34vw,440px);background:var(--card);border:1px solid var(--line)"><span class="simtag">Simulated data · not field observations</span><svg id="synHero" role="img" aria-label="Scatter of generated points with a few injected anomalies"></svg></div>`,1,'A generated field: three clusters of ordinary readings and a handful of injected anomalies whose positions are known.','Because the truth is known by construction, you can check whether an interface helps someone find it.');
+ return casePage(3,hero,
+ S('02','The question',qblock(p.q,['Interfaces for monitoring are designed before there is enough real data to show every state, especially the rare and messy ones.','The states that matter most (failures, gaps, anomalies) are the hardest to find in real samples.','Designers and engineers testing interfaces, and eventually the people who rely on those interfaces to notice something.','Whether a given layout actually helps someone find the important signal, and how it behaves at the edges.']))+
+ S('03','Understanding the system',`<div class="two"><div><p class="lede">Synthetic data is not a substitute for real data. It is a different instrument, good for different questions.</p></div><div>${fig(`<div class="scroll"><table class="evtbl"><thead><tr><th></th><th>Real-world data</th><th>Synthetic data</th></tr></thead><tbody>${[['Availability','Limited early; rare events are rare','On demand'],['Ground truth','Often unknown or disputed','Known by construction'],['Edge cases','Appear when they appear','Injected deliberately'],['Realism','Real by definition','Only as real as its assumptions'],['Can support','Claims about real behaviour, with proper study','Claims about interface behaviour under controlled conditions']].map(r=>`<tr><td class="meta">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`,2,'Real versus synthetic data.','The right column is why this project exists; the bottom row is its limit.')}</div></div>`+
+  fig(flow([['Define a pattern','what normal looks like'],['Set parameters','noise, anomalies, seed'],['Generate','seeded, repeatable'],['Inject known truth','anomalies at recorded positions'],['Load into interface','variant A or B']]),3,'Synthetic data generation workflow.','A seed makes every scenario repeatable, so two variants can be compared on identical data.','wide')+
+  `<div class="two" style="margin-top:64px"><div><h3>Assumptions to test</h3>${ulist(['Seeing every channel at once beats scanning a table','Flagging outliers helps more than it distracts','People notice drift less than spikes','Missing data is mistaken for calm'])}</div><div><h3>Limits, stated up front</h3>${ulist(['Generated patterns reflect my assumptions about the domain','Results say nothing about real field performance without validation','Noise models are simplified '+phx('calibrate against real data')])}</div></div>`)+
+ S('04','Exploring possibilities',`<p class="lede" style="max-width:60ch;margin-bottom:32px">Before testing an interface, decide which situations it must survive. Each edge case is generated on purpose.</p>`+fig(`<div class="dist">${EDGES.map(([k,t,d])=>`<div><b>${t}</b><div class="fig"><svg id="ed-${k}"></svg></div><p>${d}</p></div>`).join('')}</div>`,4,'Example patterns and edge cases, all simulated.','An interface that only ever sees “normal” has never been tested.')+
+  `<div class="seq" style="margin-top:72px">${slot('iteration snapshot: first interface variant','What did the first version make easy, and what did it hide?',1)+slot('iteration snapshot: revised variant','What changed after looking at it with edge cases loaded?',2)}</div>`)+
+ S('05','Building the solution',`<p class="lede" style="max-width:60ch;margin-bottom:24px">The test bench: the same generated scenario shown through two interface variants. Change the conditions and compare.</p><div class="panel"><span class="tag">Scenario controls</span><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center"><div class="tabs" id="sv">${['A','B'].map(v=>`<button class="tab" data-v="${v}" aria-pressed="${v==='B'}">Variant ${v}</button>`).join('')}</div>
+  <label class="meta">Noise <select id="sn" style="font:inherit;min-height:40px;margin-left:6px">${['Low','Medium','High'].map((t,k)=>`<option value="${[.5,1,1.8][k]}" ${k===1?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label class="meta">Anomalies <input id="sa" type="range" min="0" max="5" value="3" style="vertical-align:middle;accent-color:var(--acc)"> <span id="sav">3</span></label>
+  <button class="tab" id="sr">New seed</button><label class="tog"><input type="checkbox" id="st"> Reveal ground truth</label></div></div><div id="svw" style="margin-top:16px"></div><p class="meta" style="margin-top:8px"><b style="color:var(--acc)">Fig. 5</b> Interface states populated with test data. Generated in your browser · seed <span id="sd"></span>.</p>`+
+  `<div class="two" style="margin-top:64px">`+fig(`<table class="evtbl"><thead><tr><th>Criterion</th><th>Variant A</th><th>Variant B</th></tr></thead><tbody>${['Correct identification','False alarms','Time to decision'].map(c=>`<tr><td>${c}</td><td class="mute">to measure</td><td class="mute">to measure</td></tr>`).join('')}</tbody></table>`,6,'Evaluation plan. '+chip('progress','Not yet run'),'Criteria are fixed before running anything, so results cannot shape the question.')+fig(`<div class="sk" style="transform:none"><span>[Insert evaluation snapshot]</span></div>`,7,'Evaluation and iteration snapshots.',phx('Add once the evaluation has run'))+`</div>`)+
+ S('06','How it works',`<h3 style="margin-bottom:16px">The experiment loop</h3>`+flow([['Define assumptions'],['Generate scenarios'],['Populate interfaces'],['Evaluate'],['Identify gaps'],['Iterate']],{loop:'Gaps found in evaluation become new assumptions and new scenarios.'})+`<h3 style="margin:64px 0 16px">Inputs and outputs</h3><div class="conv"><div class="col">${['Seed','Noise level','Anomaly count','Interface variant'].map(t=>`<div>${t}</div>`).join('')}</div><span class="ar2" aria-hidden="true">→</span><div class="col mid"><div>Scenario + known truth</div><div>Rendered interface</div></div><span class="ar2" aria-hidden="true">→</span><div class="col end"><div>Was the truth found?</div></div></div>`)+
+ S('07','Outcomes and learnings',`<div class="outc">${orow('Built',`${chip('progress','Prototype')} A seeded data generator with injectable anomalies, and two interface variants that read the same data (on this page).`)}${orow('Not yet done',`${chip('placeholder','To run')} The evaluation. No results are claimed.`)}${orow('Limitations','Synthetic data can test an experimental setup or interface behaviour. It cannot substantiate claims about real-world user performance, or clinical or engineering outcomes, without appropriate validation.')}${orow('What I learned',phx('Add your learnings'))}${orow('Still unresolved','How realistic the noise needs to be. Whether people behave differently when they know data is synthetic.')}${orow('Next','Run the evaluation with participants, then calibrate the generator against real data. '+phx('Add'))}</div>`)+
+ S('08',"What's next",`<p class="bigq">How close to reality does test data need to be before it tells you something true?</p>`))}
+
+
+function renderNote(id){const n=NOTES.find(x=>x.id===id);if(!n){location.hash='writing';return}
+ $('#detail').innerHTML=`<article class="essay"><a class="back" href="#writing">← Fieldnotes</a><p class="meta" style="margin-top:16px">${n.kind} · ${n.th}</p><h1>${n.t}</h1><p>${chip(n.ph?'placeholder':'exploration',n.st)} <span class="meta">&nbsp;Not published · no date</span></p><p class="lede" style="margin-top:28px">${n.q}</p><h2>Working notes</h2><ul>${n.o.map(t=>`<li>${t}</li>`).join('')}</ul><div class="ph" style="margin-top:32px">${n.ph?'Replace this slot with the published article details.':'This is an outline for a draft concept, not a finished essay. Full text to come.'}</div>
+ <div style="border-top:1px solid var(--line);margin-top:40px;padding-top:20px"><p class="meta">More fieldnotes</p>${NOTES.filter(x=>x.id!==id&&!x.ph).slice(0,3).map(x=>`<p style="margin:8px 0"><a href="#note-${x.id}" style="font:400 24px var(--serif);text-decoration:none">${x.t}</a></p>`).join('')}</div></article>`}
+
+function renderCV(){
+ const jobs=[['Nirixense Technologies Pvt. Ltd.','Product Designer · Platform UX & Internal Tools','Jul 2025 – Present','IIT Bombay-incubated startup',['Contribute to 0-to-1 design of a connected hardware-software platform for structural health monitoring: IA, workflows, UI and interactive prototypes.','Structure monitoring, analysis, node registry and reporting: navigation, hierarchy, dashboard patterns and interactions.','Design internal admin tools for subscription issuance, plan configuration, entitlements, billing approvals, plan versioning and hardware allocation.','Define reusable patterns for tables, forms, configuration flows, status indicators, review states and dashboards.','Collaborate with R&D and engineering on requirements, interaction logic and implementation-ready screens.','Explore AI opportunities across BIM and structural monitoring.']],
+ ['Saathealth','UI/UX Design Intern','Nov 2024 – Mar 2025','Healthcare and financial well-being',['Journeys, task flows and dashboard requirements across health monitoring and financial well-being.','Communication and interaction flows for hospital-bill management, including SMS touchpoints.']],
+ ['Unitres Tech','UI/UX Design Intern','May 2024 – Sep 2024','Fintech and enterprise',['Interaction flows and prototypes for trading and API-related MVPs.','Concepts for fraud detection and employee engagement.']],
+ ['Kansa','Visual Designer','Aug 2024 – Nov 2024','Remote',['Brand identity and wayfinding concepts for a hardware retail environment.']],
+ ['Child Help Foundation','UI/UX Design Intern','May 2023 – Jul 2023','Thane, India',['Digital health surveys, website improvements and editorial layouts.']]];
+ $('#detail').innerHTML=`<div class="essay" style="max-width:980px"><a class="back" href="#top">← Home</a><h1>Resume</h1><p class="lede">Product Designer — Platform UX, Design Systems &amp; Enterprise Workflows. Mumbai, India.</p><p class="meta">Email divya.dezine@gmail.com · PDF download link to add</p>
+ <section class="cv-sec"><h3>Experience</h3><div>${jobs.map(([o,r,d,c,b])=>`<div class="cv-job"><header><b>${o}</b><span class="meta">${d}</span></header><div class="mute" style="font-size:14.5px">${r} · ${c}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div></section>
+ <section class="cv-sec"><h3>Education</h3><div><b>B.Des. in Humanising Technology</b> — NMIMS School of Design, May 2021 – Aug 2025<br><span class="mute">Silver Medalist; Dean's List</span></div></section>
+ <section class="cv-sec"><h3>Recognition</h3><ul style="margin:0;padding-left:18px">${['Grand Finalist – Service Design Competition 2025','Paper Presentation – IndiaHCI 2024, The Self Gauge','Bronze – YUJ UXplorer 2024','Special Mention – Protothon','Finalist – Smart India Hackathon Grand Finale','Best Idea & UI Design – Vaayu Zest'].map(x=>`<li>${x}</li>`).join('')}</ul></section>
+ <section class="cv-sec"><h3>Skills</h3><div><p><b>Systems:</b> information architecture, modular workflows, reusable UI patterns, navigation systems, configuration experiences.</p><p><b>Product design:</b> interaction design, prototyping, visual design, documentation, usability evaluation, accessibility.</p><p><b>AI &amp; emerging:</b> AI-assisted research, AI-native interface concepts, workflow automation exploration.</p><p class="mute">Figma, FigJam, Axure, ProtoPie, Framer, Relume, Notion, Illustrator, Photoshop, Premiere Pro, Rive, Looker Studio · basic HTML/CSS, p5.js, Fusion 360</p></div></section></div>`}
+
+/* ---------- ROUTER ---------- */
+const VIEWS={resume:renderCV};
+const CASES={[PROJ[0].id]:[pgSHM,initSHM],[PROJ[1].id]:[pgTomo,initTomo],[PROJ[2].id]:[pgROI,initROI],[PROJ[3].id]:[pgSyn,initSyn]};
+const ALIAS={shm:PROJ[0].id,tomography:PROJ[1].id,roi:PROJ[2].id,synthetic:PROJ[3].id};
+const main=$('#main'),det=$('#detail');
+function route(){let h=decodeURIComponent(location.hash.slice(1));
+ if(ALIAS[h]){location.replace('#'+ALIAS[h]);return}
+ const isNote=h.startsWith('note-');
+ if(CASES[h]){main.hidden=true;det.hidden=false;det.innerHTML=CASES[h][0]();window.scrollTo({top:0,behavior:'instant'});CASES[h][1]();wireCase();setNav('work');document.title=PROJ.find(x=>x.id===h).title+' — Divya Koppikar'}
+ else if(VIEWS[h]||isNote){main.hidden=true;det.hidden=false;isNote?renderNote(h.slice(5)):VIEWS[h]();window.scrollTo({top:0,behavior:'instant'});setNav(isNote?'writing':'');document.title='Divya Koppikar — Curious Builder'}
+ else{const wasDetail=!det.hidden;det.hidden=true;det.innerHTML='';main.hidden=false;document.title='Divya Koppikar — Curious Builder';const el=h&&document.getElementById(h);if(el){wasDetail?requestAnimationFrame(()=>el.scrollIntoView()):el.scrollIntoView({behavior:reduce?'auto':'smooth'})}else if(wasDetail)window.scrollTo({top:0,behavior:'instant'})}
+ $('#links').classList.remove('open');$('#burger').setAttribute('aria-expanded','false')}
+const navEl=$('.nav');const setNH=()=>document.documentElement.style.setProperty('--navh',navEl.offsetHeight+'px');new ResizeObserver(setNH).observe(navEl);setNH();
+const lb=$('#lb');let lbFrom=null;
+document.addEventListener('click',e=>{const f=e.target.closest('[data-lb]');if(!f||lb.contains(f))return;lbFrom=f;const c=f.closest('.shotwrap')||f;$('#lbc').innerHTML=c.outerHTML;lb.hidden=false;$('#lbx').focus()});
+const lbClose=()=>{lb.hidden=true;$('#lbc').innerHTML='';if(lbFrom)lbFrom.focus()};
+$('#lbx').onclick=lbClose;lb.onclick=e=>{if(e.target===lb)lbClose()};addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)lbClose()});
+function setNav(s){$$('#links a[data-s]').forEach(a=>a.classList.toggle('on',a.dataset.s===s))}
+addEventListener('hashchange',route);route();
+
+/* nav state, reveal, back to top */
+$('#burger').onclick=()=>{const o=$('#links').classList.toggle('open');$('#burger').setAttribute('aria-expanded',o)};
+const secIO=new IntersectionObserver(es=>{if(!det.hidden)return;es.forEach(e=>{if(e.isIntersecting){const id=e.target.id==='thought-leadership'?'growth':e.target.id;setNav(['work','growth','writing','explorations','about','contact'].includes(id)?id:'')}})},{rootMargin:'-45% 0px -50% 0px'});
+$$('main > section').forEach(s=>secIO.observe(s));
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revIO.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>revIO.observe(el));
+const tt=$('#totop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>900),{passive:true});
+tt.onclick=()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
+}
+</script>
+</body>
+</html>
